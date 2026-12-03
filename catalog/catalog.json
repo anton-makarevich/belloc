@@ -1,14 +1,14 @@
 {
  "schema": 1,
  "launcher": {
-  "version": "0.4",
+  "version": "0.5",
   "date": "2026-12-04",
-  "changes": "новы выгляд: сетка з вокладкамі, панэль гульні, фільтры і пошук, «Абнавіць усё»; рухавік BATTLETECH",
-  "page": "https://github.com/stopthatnoise/belloc/releases/tag/launcher-v0.4",
+  "changes": "аўтаабнаўленне лаўнчара і перакладаў, пераезд у сталае месца з ярлыкамі",
+  "page": "https://github.com/stopthatnoise/belloc/releases/tag/launcher-v0.5",
   "package": {
-   "url": "https://github.com/stopthatnoise/belloc/releases/download/launcher-v0.4/belloc-launcher_0.4.zip",
-   "sha256": "407b5d7abb96cecf4c1e42ab655ce0cdcc6fe9c3e3f65f1847f209e90155fcd0",
-   "size": 101457344
+   "url": "https://github.com/stopthatnoise/belloc/releases/download/launcher-v0.5/belloc-launcher_0.5.zip",
+   "sha256": "57e93026452dac8255aba209a673ace7044714c801f0c6f87507668bbeb0043c",
+   "size": 108429400
   }
  },
  "games": {
