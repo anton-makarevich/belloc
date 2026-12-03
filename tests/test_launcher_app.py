@@ -112,32 +112,38 @@ class AppTest(Fixture):
         w.search.setText("dem")
         self.assertTrue(w.tiles[0].isVisibleTo(w))
 
-    def test_update_all(self):
+    def new_version(self, version="1.1"):
+        """У каталогу — навейшая версія перакладу з уласным пакетам."""
+        self.loc.raw["release"] = {**self.loc.raw["release"], "version": version, "changes": "выпраўленні"}
+        pl = release.release_payload(self.loc, paradox)
+        pkg = os.path.join(self.tmp, f"demo-{version}.zip")
+        catalog.build_package(pl, pkg)
+        self.write_catalog(catalog.entry(self.loc, pl, pkg, pkg))
+
+    def test_auto_update(self):
         w, p = self.w, self.w.panel
         with redirect_stdout(io.StringIO()):
             p.primary.click()
             self.assertTrue(self.idle())
-        # новая версія ў каталогу — з уласным пакетам 1.1
-        self.loc.raw["release"] = {**self.loc.raw["release"], "version": "1.1", "changes": "выпраўленні"}
-        pl = release.release_payload(self.loc, paradox)
-        pkg = os.path.join(self.tmp, "demo-1.1.zip")
-        catalog.build_package(pl, pkg)
-        self.write_catalog(catalog.entry(self.loc, pl, pkg, pkg))
-        w.load()
-        self.assertTrue(wait(lambda: p.primary.text() == "Абнавіць да 1.1"))
-        self.assertEqual(p.fields["changes"][1].text(), "выпраўленні")
-        self.assertIn("у вас 1.0", p.fields["version"][1].text())
-        self.assertEqual(w.tiles[0].pill.text(), "Абнаўленне 1.1")
-        self.assertEqual(w.chips[2].text(), "Абнаўленні  1")
-        self.assertTrue(w.update_bar.isVisibleTo(w))
+        self.new_version()
         n = len(self.answers)
         with redirect_stdout(io.StringIO()):
-            w.update_all_btn.click()
+            w.load()                                                # як пры запуску лаўнчара
+            self.assertTrue(wait(lambda: w.busy))
             self.assertTrue(self.idle())
-        self.assertEqual(len(self.answers), n)                      # абнаўленне — без пытанняў
+        self.assertEqual(len(self.answers), n)                      # сам і без пытанняў
         self.assertEqual(state.read(self.gamedir)["version"], "1.1")
         self.assertFalse(w.update_bar.isVisibleTo(w))
         self.assertEqual(w.tiles[0].pill.text(), "Усталявана · 1.1")
+        self.assertIn("Аўтаабнаўленне перакладаў: 1", w.log_view.toPlainText())
+
+    def test_not_installed_stays(self):
+        w = self.w
+        self.new_version()
+        w.load()
+        self.assertTrue(wait(lambda: w.cat["games"]["demo"]["version"] == "1.1"))
+        self.assertFalse(w.busy)                                    # не пастаўлены — сам не ставіцца
+        self.assertIsNone(state.read(self.gamedir))
 
     def test_no_games_and_manual_folder(self):
         from PySide6.QtWidgets import QFileDialog
@@ -168,17 +174,99 @@ class AppTest(Fixture):
         self.assertFalse(w.panel.widget().isVisibleTo(w))
         w.close()
 
+    def launcher_catalog(self, version="9.9"):
+        page = f"https://github.com/stopthatnoise/belloc/releases/tag/launcher-v{version}"
+        url = f"https://github.com/stopthatnoise/belloc/releases/download/launcher-v{version}/x.zip"
+        write_catalog_file(self.cat, {"schema": 1, "games": {"demo": self.entry()}, "launcher": {
+            "version": version, "page": page, "changes": "новае",
+            "package": {"url": url, "sha256": "a" * 64, "size": 1}}})
+        return page
+
     def test_new_launcher_banner(self):
-        w = self.w
+        w = self.w                                                  # не з раскладкі — толькі спасылка
         self.assertFalse(w.launcher_bar.isVisibleTo(w))
-        page = "https://github.com/stopthatnoise/belloc/releases/tag/launcher-v9.9"
-        write_catalog_file(self.cat, {"schema": 1, "launcher": {"version": "9.9", "page": page},
-                                      "games": {"demo": self.entry()}})
+        self.assertFalse(w.move_bar.isVisibleTo(w))
+        page = self.launcher_catalog()
         w.load()
         self.assertTrue(wait(lambda: w.launcher_bar.isVisibleTo(w)))
         self.assertIn("Ёсць новы лаўнчар 9.9", w.launcher_label.text())
+        self.assertEqual(w.launcher_btn.text(), "Спампаваць")
         w.launcher_btn.click()
         self.assertEqual(self.opened, [page])
+
+    def test_launcher_auto_update(self):
+        import update
+        from test_launcher_update import layout
+        root = update.home()                                        # сталае месца (LOCALAPPDATA тэста)
+        layout(root, self.app.VERSION)
+        calls, restarts = [], []
+        real = update.prepare, update.restart
+        update.prepare = lambda upd, r, src, log: calls.append((upd["version"], r)) or upd["version"]
+        update.restart = restarts.append
+        try:
+            self.launcher_catalog()
+            w = self.app.Window(self.cat, self.apps, root=root)
+            w.load()
+            self.assertTrue(wait(lambda: w.launcher_ready == "9.9"))
+            self.assertEqual(calls, [("9.9", root)])
+            self.assertTrue(w.launcher_bar.isVisibleTo(w))
+            self.assertIn("Лаўнчар 9.9 гатовы", w.launcher_label.text())
+            self.assertEqual(w.launcher_btn.text(), "Перазапусціць")
+            self.assertFalse(w.move_bar.isVisibleTo(w))
+            w.launcher_btn.click()
+            self.assertEqual(restarts, [root])
+        finally:
+            update.prepare, update.restart = real
+
+    def test_launcher_prepare_fails(self):
+        import update
+        from test_launcher_update import layout
+        root = update.home()
+        layout(root, self.app.VERSION)
+        calls = []
+
+        def boom(upd, r, src, log):
+            calls.append(upd["version"])
+            raise SystemExit("Новы лаўнчар 9.9 не прайшоў самаправерку — застаецца гэты.")
+        real, update.prepare = update.prepare, boom
+        try:
+            self.launcher_catalog()
+            w = self.app.Window(self.cat, self.apps, root=root)
+            w.load()
+            self.assertTrue(wait(lambda: w.launcher_btn.text() == "Спампаваць" and w.launcher_bar.isVisibleTo(w)))
+            self.assertIn("не прайшоў самаправерку", w.log_view.toPlainText())
+            self.assertEqual(len(self.answers), 0)                  # без дыялогу
+            w.load()                                                # ⟳ — тую ж версію не паўтараем
+            self.assertTrue(wait(lambda: not w.refresh_btn.isEnabled()))
+            self.assertTrue(wait(lambda: w.refresh_btn.isEnabled()))
+            self.assertEqual(calls, ["9.9"])
+        finally:
+            update.prepare = real
+
+    def test_launcher_failed_update_and_move(self):
+        import update
+        from test_launcher_update import layout
+        other = os.path.join(self.tmp, "Downloads", "belloc-launcher")
+        layout(other, self.app.VERSION)
+        moved, restarts = [], []
+        real = update.prepare, update.migrate, update.restart
+        update.prepare = lambda *a: self.fail("не са сталага месца — не абнаўляецца сам")
+        update.migrate = lambda root, v, log: moved.append(root) or update.home()
+        update.restart = restarts.append
+        try:
+            self.launcher_catalog()
+            w = self.app.Window(self.cat, self.apps, root=other)
+            w.load()
+            self.assertTrue(wait(lambda: hasattr(w, "cat")))
+            self.assertTrue(w.move_bar.isVisibleTo(w))
+            self.assertEqual(w.launcher_btn.text(), "Спампаваць")
+            w.move_btn.click()
+            self.assertTrue(wait(lambda: restarts))
+            self.assertEqual(moved, [other])
+            self.assertEqual(restarts, [update.home()])
+            self.assertIn("Старую папку можна выдаліць", self.answers[-1])
+        finally:
+            update.prepare, update.migrate, update.restart = real
 
 
 if __name__ == "__main__":

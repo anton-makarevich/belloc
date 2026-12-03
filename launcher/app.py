@@ -6,6 +6,10 @@
 што перакладзена, версія, хто пераклаў (credits з каталога), якую мову замяняе, кнопкі.
 Унізе — радок стану і журнал, які разгортваецца па кнопцы.
 
+Пасля загрузкі каталога пастаўленыя пераклады абнаўляюцца самі (run_queue(auto=True)), а
+лаўнчар у сталым месцы спампоўвае і правярае сваю новую версію (update.py) і прапануе
+перазапуск; распакаваны абы-дзе — прапануе пераехаць.
+
 Логіка — games.py (тая ж, што ў кансольным main.py); тут толькі інтэрфейс. Каталог і
 сканаванне — у асобным патоку, усталёўка і выдаленне — у асобным працэсе (start_process).
 Вокладкі — з лакальнага кэша Steam (steam.cover), у сетку лаўнчар ходзіць толькі
@@ -32,6 +36,7 @@ from PySide6.QtWidgets import (QApplication, QButtonGroup, QFileDialog, QFrame, 
 from belloc import catalog, steam
 
 import games
+import update
 
 NAME = "belloc"                         # назва праграмы: шапка, загаловак акна, дыялогі
 TITLE = "беларускія пераклады гульняў"
@@ -392,7 +397,8 @@ class Panel(QScrollArea):
 
 
 class Window(QMainWindow):
-    def __init__(self, catalog_src: str = catalog.CATALOG_URL, apps: dict | None = None):
+    def __init__(self, catalog_src: str = catalog.CATALOG_URL, apps: dict | None = None,
+                 root: str | None = None):
         super().__init__()
         self.catalog_src, self.apps = catalog_src, apps
         self.items: list[dict] = []
@@ -400,7 +406,11 @@ class Window(QMainWindow):
         self.selected: str | None = None
         self.busy = False
         self.cols = 0
-        self.thread: QThread | None = None
+        self.threads: list[tuple[QThread, Job]] = []
+        self.root = root                # раскладка з запускальнікам (update.root_of) або None
+        self.preparing = False          # спампоўваецца новы лаўнчар
+        self.launcher_ready: str | None = None
+        self.launcher_tried: set[str] = set()   # версіі, якія ўжо спрабавалі спампаваць у гэтым сеансе
         self.setWindowTitle(f"{NAME} {VERSION} — {TITLE}")
         self.resize(1000, 700)
         self.setMinimumSize(640, 480)
@@ -448,9 +458,11 @@ class Window(QMainWindow):
         self.refresh_btn.clicked.connect(self.load)
         bar.addWidget(self.refresh_btn)
 
-        # --- палосы: новы лаўнчар і абнаўленні перакладаў
+        # --- палосы: новы лаўнчар, пераезд у сталае месца і абнаўленні перакладаў
         self.launcher_bar, self.launcher_label, self.launcher_btn = self.banner(
-            "bannerLauncher", "Спампаваць", self.open_launcher_page)
+            "bannerLauncher", "Спампаваць", self.on_launcher_btn)
+        self.move_bar, self.move_label, self.move_btn = self.banner(
+            "bannerLauncher", "Перанесці", self.move_launcher)
         self.update_bar, self.update_label, self.update_all_btn = self.banner(
             "banner", "Абнавіць усё", self.update_all)
 
@@ -519,7 +531,7 @@ class Window(QMainWindow):
         v = QVBoxLayout(body)
         v.setContentsMargins(0, 0, 0, 0)
         v.setSpacing(0)
-        for w in (top, self.launcher_bar, self.update_bar):
+        for w in (top, self.launcher_bar, self.move_bar, self.update_bar):
             v.addWidget(w)
         v.addLayout(middle, 1)
         v.addWidget(self.log_view)
@@ -620,16 +632,19 @@ class Window(QMainWindow):
 
     # ------------------------------------------------------------ фон
     def start(self, fn, on_done, on_failed=None):
-        self.thread = QThread()
-        self.job = Job(fn)
-        self.job.moveToThread(self.thread)
-        self.thread.started.connect(self.job.run)
-        self.job.log.connect(self.log)
-        self.job.done.connect(on_done)
-        self.job.failed.connect(on_failed or self.show_error)
-        for sig in (self.job.done, self.job.failed):
-            sig.connect(self.thread.quit)
-        self.thread.start()
+        """fn(log) у асобным патоку; можа ісці некалькі адначасова (спіс і спампоўка лаўнчара)."""
+        thread, job = QThread(), Job(fn)
+        job.moveToThread(thread)
+        thread.started.connect(job.run)
+        job.log.connect(self.log)
+        job.done.connect(on_done)
+        job.failed.connect(on_failed or self.show_error)
+        for sig in (job.done, job.failed):
+            sig.connect(thread.quit)
+        pair = (thread, job)
+        self.threads.append(pair)
+        thread.finished.connect(lambda: pair in self.threads and self.threads.remove(pair))
+        thread.start()
 
     def log(self, text: str):
         self.log_view.appendPlainText(text)
@@ -645,6 +660,8 @@ class Window(QMainWindow):
         self.busy = busy
         self.refresh_btn.setEnabled(not busy)
         self.update_all_btn.setEnabled(not busy)
+        self.launcher_btn.setEnabled(not busy)          # перазапуск — не пасярэдзіне ўсталёўкі
+        self.move_btn.setEnabled(not busy)
         self.panel.update_buttons()
 
     # ------------------------------------------------------------ спіс
@@ -658,6 +675,8 @@ class Window(QMainWindow):
                 raise SystemExit("Не атрымалася загрузіць каталог перакладаў — праверце інтэрнэт.")
             # з падстаўленым спісам гульняў (тэсты) Steam не правяраем
             steam_ok = True if self.apps is not None else games.steam_found()
+            if not self.preparing:
+                update.cleanup(self.root, VERSION)      # старыя app-<версія>/
             return cat, games.scan(cat, self.apps), steam_ok
 
         def failed(text, busy):
@@ -666,20 +685,91 @@ class Window(QMainWindow):
             self.show_error(text, busy)
         self.start(work, self.show_games, failed)
 
-    def open_launcher_page(self):
+    # ------------------------------------------------------------ сам лаўнчар
+    def on_launcher_btn(self):
+        if self.launcher_ready:
+            self.restart_launcher()
+            return
         upd = catalog.launcher_update(getattr(self, "cat", None), VERSION)
         if upd:
             QDesktopServices.openUrl(QUrl(upd["page"]))
 
+    def show_launcher(self, cat):
+        """Палосы пра сам лаўнчар: «гатовы — перазапусціць», «ёсць новы — спампаваць»,
+        «перанесці ў сталае месца»."""
+        upd = catalog.launcher_update(cat, VERSION)
+        auto = update.can_update(self.root)
+        self.move_bar.setVisible(self.root is not None and not auto)
+        self.move_label.setText("Лаўнчар запушчаны не са сталага месца і сам не абнаўляецца. "
+                                "Перанясіце яго — з'явяцца ярлыкі на працоўным стале і ў «Пуску».")
+        if upd and auto and upd.get("package") and not self.launcher_ready:
+            if update.ready(self.root, upd["version"]):
+                self.launcher_ready = upd["version"]
+            elif not self.preparing and upd["version"] not in self.launcher_tried:
+                self.prepare_launcher(upd)
+        if self.launcher_ready:
+            self.launcher_label.setText(f"Лаўнчар {self.launcher_ready} гатовы — "
+                                        "ён запусціцца сам наступным разам або зараз пасля перазапуску")
+            self.launcher_btn.setText("Перазапусціць")
+            self.launcher_btn.setToolTip("")
+            self.launcher_bar.setVisible(True)
+        elif upd and not (auto and self.preparing):
+            self.launcher_label.setText(f"Ёсць новы лаўнчар {upd['version']} (у вас {VERSION})"
+                                        + (f": {upd['changes']}" if upd.get("changes") else ""))
+            self.launcher_btn.setText("Спампаваць")
+            self.launcher_btn.setToolTip(upd["page"])
+            self.launcher_bar.setVisible(True)
+        else:
+            self.launcher_bar.setVisible(False)
+
+    def prepare_launcher(self, upd: dict):
+        """Новы лаўнчар — у фоне: спампоўка, самаправерка, пераключэнне (update.prepare)."""
+        self.preparing = True
+        self.launcher_tried.add(upd["version"])          # не атрымалася — да наступнага запуску не паўтараем
+
+        def done(version):
+            self.preparing = False
+            self.launcher_ready = version
+            self.show_launcher(getattr(self, "cat", None))
+
+        def failed(text, busy):
+            self.preparing = False
+            self.log(text)                                  # без дыялогу: застаецца «Спампаваць»
+            self.status.setText(f"Лаўнчар {upd['version']} не абноўлены — гл. журнал")
+            self.show_launcher(getattr(self, "cat", None))
+        self.start(lambda log: update.prepare(upd, self.root, self.catalog_src, log), done, failed)
+
+    def restart_launcher(self):
+        if self.busy:
+            return
+        update.restart(self.root)
+        self.close()
+
+    def move_launcher(self):
+        """Пераезд у %LOCALAPPDATA% з ярлыкамі; потым — запуск адтуль, гэтае акно зачыняецца."""
+        if self.busy or self.root is None:
+            return
+        self.set_busy(True)
+        old = self.root
+
+        def done(dst):
+            self.set_busy(False)
+            QMessageBox.information(self, NAME, f"Лаўнчар перанесены ў {dst}.\n"
+                                    "Ярлыкі belloc — на працоўным стале і ў «Пуску»; цяпер ён "
+                                    f"абнаўляецца сам.\n\nСтарую папку можна выдаліць:\n{old}")
+            update.restart(dst)
+            self.close()
+
+        def failed(text, busy):
+            self.set_busy(False)
+            self.show_error(text, busy)
+        self.start(lambda log: update.migrate(old, VERSION, log=log), done, failed)
+
+    # ------------------------------------------------------------ спіс
     def show_games(self, result):
         cat, rows, steam_ok = result
         self.cat = cat
-        upd = catalog.launcher_update(cat, VERSION)
-        self.launcher_bar.setVisible(bool(upd))
-        if upd:
-            self.launcher_label.setText(f"Ёсць новы лаўнчар {upd['version']} (у вас {VERSION})"
-                                        + (f": {upd['changes']}" if upd.get("changes") else ""))
-            self.launcher_btn.setToolTip(upd["page"])
+        self.show_launcher(cat)
         self.refresh_btn.setEnabled(True)
         for t in self.tiles:
             t.deleteLater()
@@ -706,6 +796,10 @@ class Window(QMainWindow):
         n_pc = sum(1 for i in self.items if i["row"] is not None)
         self.status.setText(f"Перакладаў у каталогу: {len(self.items)} · на гэтым камп'ютары: {n_pc}"
                             if self.items else "")
+        # пастаўленыя пераклады абнаўляюцца самі: новая версія і «зляцеў пасля абнаўлення гульні»
+        auto = [(i["id"], "install") for i in self.items if needs_update(i)]
+        if auto and not self.busy:
+            self.run_queue(auto, auto=True)
 
     def pick_folder(self):
         folder = QFileDialog.getExistingDirectory(self, "Папка гульні")
@@ -740,18 +834,24 @@ class Window(QMainWindow):
     def update_all(self):
         self.run_queue([(i["id"], "install") for i in self.items if needs_update(i)])
 
-    def run_queue(self, jobs: list[tuple[str, str]]):
-        """Усталёўкі і выдаленні па чарзе; падчас — паласа на картцы, кнопкі выключаныя."""
+    def run_queue(self, jobs: list[tuple[str, str]], auto: bool = False):
+        """Усталёўкі і выдаленні па чарзе; падчас — паласа на картцы, кнопкі выключаныя.
+        auto — аўтаабнаўленне пры запуску: памылка (гульня запушчаная) не спыняе чаргу і не
+        адкрывае дыялог, а пішацца ў журнал і радок стану."""
         if not jobs or self.busy:
             return
         self.set_busy(True)
-        done_names = []
+        done_names, failed_names = [], []
+        if auto:
+            self.log(f"Аўтаабнаўленне перакладаў: {len(jobs)}")
 
         def next_job():
             if not jobs:
                 self.set_busy(False)
                 self.update_counts()
-                if done_names:
+                if failed_names:
+                    self.status.setText(f"Не абноўлена: {', '.join(failed_names)} — гл. журнал")
+                elif done_names:
                     self.status.setText("Гатова: " + done_names[-1] if len(done_names) == 1
                                         else f"Гатова: абноўлена перакладаў — {len(done_names)}")
                 return
@@ -774,6 +874,11 @@ class Window(QMainWindow):
 
             def failed(text, busy):
                 finish()
+                if auto:
+                    self.log(text)
+                    failed_names.append(e["name"])
+                    next_job()
+                    return
                 jobs.clear()
                 self.set_busy(False)
                 self.update_counts()
@@ -904,9 +1009,11 @@ def main(argv=None) -> int:
     app = QApplication(sys.argv[:1])
     app.setStyle("Fusion")
     app.setWindowIcon(QIcon(ICON))
-    w = Window(args.catalog)
+    root = update.root_of()
+    w = Window(args.catalog, root=root)
     w.show()
     w.load()
+    QTimer.singleShot(1500, lambda: update.mark_good(root, VERSION))   # акно паднялося — версія жывая
     return app.exec()
 
 
