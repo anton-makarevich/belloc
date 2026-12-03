@@ -5,9 +5,12 @@
   "release": {"title": "Беларускі пераклад Silver Pines", "version": "1.0",
               "exe": "Carpenter.exe", "file": "SilverPines_BE",
               "language_name": "Беларуская", "replaces": "Русский",   — без replaces: асобная
-                                                         мова, нічога не замяняе (Esoteric Ebb)
+                                                         мова, нічога не замяняе (Esoteric Ebb);
+                                                         без language_name — тое ж, што replaces
+                                                         (калі назва мовы ў меню не праверана)
               "url": "https://…/releases",
-              "menu": "Налады → Мова",                — дзе ў гульні выбіраецца мова
+              "menu": "Налады → Мова",                — дзе ў гульні выбіраецца мова (неабавязкова:
+                                                         без яго — «налады»)
               "contents": "Перакладзена … (усяго радкоў: {strings}) …",  — што перакладзена
               "how": "Ён змяняе … Арыгіналы … .orig.",  — якія файлы гульні мяняюцца
               "readme": "release/readme.txt",          — свой шаблон ЧЫТАЙ.txt (неабавязкова,
@@ -130,6 +133,25 @@ def credits(loc: Loc) -> str:
     return c
 
 
+def language(rel: dict) -> str:
+    """Як мова завецца ў гульні: language_name, а без яго — replaces (мова, на месцы якой пераклад)."""
+    name = rel.get("language_name") or rel.get("replaces")
+    if not name:
+        raise SystemExit("release: патрэбны language_name або replaces")
+    return name
+
+
+def menu(rel: dict) -> str:
+    return rel.get("menu") or "налады"
+
+
+def no_build(tpl: str, p: dict) -> str:
+    """Без гульні на машыне зборкі buildid невядомы — радок пра версію гульні выкідаецца."""
+    if p.get("steam_buildid"):
+        return tpl
+    return "\n".join(x for x in tpl.split("\n") if "{buildid}" not in x)
+
+
 def release_payload(loc: Loc, engine) -> dict:
     """Payload гульні + апісанне рэліза для меню ўсталёўшчыка."""
     rel = loc.section("release")
@@ -140,7 +162,7 @@ def release_payload(loc: Loc, engine) -> dict:
     p["release"] = {
         "title": rel["title"], "version": rel["version"], "credits": credits(loc),
         "date": datetime.date.today().isoformat(), "exe": rel["exe"],
-        "language_name": rel["language_name"], "replaces": rel.get("replaces"),   # None — асобная мова
+        "language_name": language(rel), "replaces": rel.get("replaces"),   # None — асобная мова
         "url": rel.get("url") or catalog.RELEASES,     # старонка рэліза: па змаўчанні — Releases каталога
     }
     return p
@@ -153,9 +175,9 @@ def readme(loc: Loc, p: dict, exe_name: str) -> str:
         with open(loc.path(rel["readme"]), encoding="utf-8") as f:
             tpl = f.read()
     n = sum(len(v) for v in p["strings"].values())
-    return tpl.format(**{**p["release"], "date": catalog.show_date(p["release"]["date"])},
+    return no_build(tpl, p).format(**{**p["release"], "date": catalog.show_date(p["release"]["date"])},
                       game=p["game"], game_exe=p["release"]["exe"], exe_name=exe_name,
-                      menu=rel["menu"], contents=rel["contents"].format(strings=n), how=rel["how"],
+                      menu=menu(rel), contents=rel["contents"].format(strings=n), how=rel["how"],
                       buildid=p.get("steam_buildid"))
 
 
@@ -207,8 +229,8 @@ def build_files(loc: Loc, engine, p: dict, name: str, out_dir: str) -> str | Non
         with open(loc.path(rel["files_readme"]), encoding="utf-8") as f:
             tpl = f.read()
     n = sum(len(v) for v in p["strings"].values())
-    text = tpl.format(**{**p["release"], "date": catalog.show_date(p["release"]["date"])},
-                      game=p["game"], game_exe=p["release"]["exe"], menu=rel["menu"],
+    text = no_build(tpl, p).format(**{**p["release"], "date": catalog.show_date(p["release"]["date"])},
+                      game=p["game"], game_exe=p["release"]["exe"], menu=menu(rel),
                       contents=rel["contents"].format(strings=n), buildid=p.get("steam_buildid"),
                       files_dir=rel_dir, top_dir=rel_dir.split("/")[0])
     zpath = os.path.join(out_dir, f"{name}_files.zip")

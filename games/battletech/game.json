@@ -8,6 +8,16 @@
  "last_resort": "ru",
  "hint_lang": "ru",
  "credits": "Нейрапераклад: мадэль DeepSeek 4.1. Кіраўнік праекта: Антон Макарэвіч",
+ "release": {
+  "title": "Беларускі пераклад BATTLETECH",
+  "version": "0.9",
+  "changes": "Першы выпуск: увесь тэкст гульні — 21 468 радкоў — і субтытры відэа (228).",
+  "exe": "BattleTech.exe",
+  "file": "BattleTech_BE",
+  "replaces": "руская",
+  "contents": "Перакладзена ўсё, што ёсць у моўнай табліцы гульні: кампанія і дыялогі,\nапісанні мехаў, пілотаў і зброі, падзеі, інтэрфейс, меню (усяго радкоў:\n{strings}), а таксама субтытры відэа. Надпісы, намаляваныя на тэкстурах, і\nлаўнчар гульні (BattleTechLauncher.exe) застаюцца англійскімі.",
+  "how": "Ён змяняе файлы гульні ў BattleTech_Data: табліцу рускай мовы\n(StreamingAssets/data/localization/strings_ru-RU.csv — у яе запісваецца\nбеларускі тэкст), рускія субтытры відэа (StreamingAssets/Video/Subtitles/\n*-Russian.srt) і шрыфты (resources.assets, sharedassets0.assets і іх .resS —\nу іх дадаюцца літары І і Ў). Арыгіналы захоўваюцца побач з канчаткам .orig."
+ },
  "battletech_csv": {
   "_about": "Палі рухавіка (дакументацыя — у docstring core/belloc/engines/battletech_csv/__init__.py). Шляхі — адносна папкі гульні. Маніфест правіць не трэба: для CSV у ім ёсць запіс strings_ru-RU без хэша і бандла. extract/apply: CSV, субтытры і TMP 1.x шрыфты (І і Ў ў, FontLocTable).",
   "data_dir": "BattleTech_Data",

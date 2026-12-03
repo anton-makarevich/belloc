@@ -331,7 +331,7 @@ def entry(loc: Loc, p: dict, pkg_path: str, url: str) -> dict:
             "contents": " ".join(rel.get("contents", "").format(
                 strings=sum(len(v) for v in p["strings"].values())).split()),
             "steam_buildid": p.get("steam_buildid"), "exe": rel["exe"],
-            "language_name": rel["language_name"], "replaces": rel.get("replaces"),
+            "language_name": p["release"]["language_name"], "replaces": rel.get("replaces"),
             "credits": loc.raw.get("credits") or rel.get("credits"),
             "page": rel.get("url") or f"{RELEASES}/tag/{loc.id}-v{rel['version']}",
             "package": {"url": url, "sha256": sha256(pkg_path), "size": os.path.getsize(pkg_path)},
