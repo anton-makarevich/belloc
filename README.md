@@ -222,7 +222,7 @@ docs/new-game.md». Потым:
 | [hunspell-be](https://github.com/375gnu/hunspell-be) | праект 375gnu | арфаграфія (`spell`, `names`) |
 | [GrammarDB](https://github.com/Belarus/GrammarDB) — граматычная база беларускай мовы | праект Belarus/GrammarDB | ~2 млн словаформ: каб лінтэр ведаў усе формы слоў |
 | [«Антыкалька»](https://antykalka.org/) — Новы расейска-беларускі слоўнік | Алег Мінкін | адпаведнікі без калек, устойлівыя выразы (`antykalka`, `idioms`) |
-| [«Дапаможнік для перакладчыкаў фэнтэзі»](https://www.patreon.com/by_reservation) | МТГ «RэЗервацыЯ» | тэрміны фэнтэзі і D&D (`fantasy`, `fantasy-report`); CC BY-SA 4.0 |
+| [«Дапаможнік для перакладчыкаў фэнтэзі»](https://docs.google.com/document/d/1UXVF6uktrqd1EcK4CvzN9iXP7y7oxuxtvQg0EbRbygg/) | МТГ «RэЗервацыЯ» ([падтрымаць](https://www.patreon.com/c/by_reservation)) | тэрміны фэнтэзі і D&D (`fantasy`, `fantasy-report`); CC BY-SA 4.0 |
 | [hunspell ru_RU](https://github.com/LibreOffice/dictionaries) | праект LibreOffice | рускі слоўнік — каб лавіць русізмы (`ruwords`) |
 | [spylls](https://github.com/zverok/spylls) | Victor Shepelev | hunspell на Python — праверка арфаграфіі на Windows |
 | [Беларуская Вікіпедыя](https://be.wikipedia.org/) | удзельнікі Вікіпедыі | як завуцца рэальныя назвы па-беларуску (`wiki`); CC BY-SA 4.0 |
