@@ -1,14 +1,14 @@
 {
  "schema": 1,
  "launcher": {
-  "version": "0.3",
-  "date": "2026-11-11",
-  "changes": "Probably Stolen (абнуленне CRC каталога); напамін пра новы лаўнчар",
-  "page": "https://github.com/stopthatnoise/belloc/releases/tag/launcher-v0.3",
+  "version": "0.4",
+  "date": "2026-12-04",
+  "changes": "новы выгляд: сетка з вокладкамі, панэль гульні, фільтры і пошук, «Абнавіць усё»; рухавік BATTLETECH",
+  "page": "https://github.com/stopthatnoise/belloc/releases/tag/launcher-v0.4",
   "package": {
-   "url": "https://github.com/stopthatnoise/belloc/releases/download/launcher-v0.3/belloc-launcher_0.3.zip",
-   "sha256": "27c04148167cf5ca402355e4ebe5fbe72c015da3d0eaaea21854bf93ad02e77a",
-   "size": 100907765
+   "url": "https://github.com/stopthatnoise/belloc/releases/download/launcher-v0.4/belloc-launcher_0.4.zip",
+   "sha256": "407b5d7abb96cecf4c1e42ab655ce0cdcc6fe9c3e3f65f1847f209e90155fcd0",
+   "size": 101457344
   }
  },
  "games": {
