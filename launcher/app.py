@@ -33,7 +33,8 @@ from belloc import catalog, steam
 
 import games
 
-TITLE = "Беларускія пераклады гульняў"
+NAME = "belloc"                         # назва праграмы: шапка, загаловак акна, дыялогі
+TITLE = "беларускія пераклады гульняў"
 VERSION = games.VERSION                 # версія лаўнчара (у загалоўку акна; каталог: "launcher")
 TILE_W = 212                            # шырыня карткі ў сетцы
 COVER_H = 99                            # прапорцыі header.jpg Steam (460×215)
@@ -47,7 +48,8 @@ STYLE = """
 QMainWindow, #page, QScrollArea, #panelBody { background: #14161a; }
 QWidget { color: #d6d9de; font-family: "Segoe UI Variable Text", "Segoe UI", sans-serif; font-size: 13px; }
 #topbar, #bottombar { background: #101215; }
-#brand { color: #ffffff; font-size: 15px; font-weight: 600; }
+#brand { color: #ffffff; font-size: 16px; font-weight: 700; }
+#tagline { color: #8a919b; font-size: 12px; }
 QPushButton#chip { background: #22262d; color: #9aa1ab; border: none; border-radius: 13px; padding: 5px 14px;
                    font-size: 12px; }
 QPushButton#chip:hover { color: #ffffff; }
@@ -399,7 +401,7 @@ class Window(QMainWindow):
         self.busy = False
         self.cols = 0
         self.thread: QThread | None = None
-        self.setWindowTitle(f"{TITLE} — лаўнчар {VERSION}")
+        self.setWindowTitle(f"{NAME} {VERSION} — {TITLE}")
         self.resize(1000, 700)
         self.setMinimumSize(640, 480)
         self.setStyleSheet(STYLE)
@@ -413,9 +415,12 @@ class Window(QMainWindow):
         mark = QLabel()
         mark.setPixmap(QIcon(ICON).pixmap(22, 22))
         bar.addWidget(mark)
-        brand = QLabel("Беларускія пераклады")
+        brand = QLabel(NAME)
         brand.setObjectName("brand")
         bar.addWidget(brand)
+        tagline = QLabel(TITLE)
+        tagline.setObjectName("tagline")
+        bar.addWidget(tagline)
         bar.addSpacing(14)
         self.filter_group = QButtonGroup(self)
         self.chips = []
@@ -634,7 +639,7 @@ class Window(QMainWindow):
 
     def show_error(self, text: str, busy: bool = False):
         self.log(text)
-        (QMessageBox.warning if busy else QMessageBox.critical)(self, TITLE, text.strip().splitlines()[-1])
+        (QMessageBox.warning if busy else QMessageBox.critical)(self, NAME, text.strip().splitlines()[-1])
 
     def set_busy(self, busy: bool):
         self.busy = busy
@@ -708,7 +713,7 @@ class Window(QMainWindow):
             return
         found = games.match_folder(getattr(self, "cat", {}), folder)
         if not found:
-            QMessageBox.warning(self, TITLE, "У гэтай папцы не знайшлося гульні, для якой ёсць пераклад.\n"
+            QMessageBox.warning(self, NAME, "У гэтай папцы не знайшлося гульні, для якой ёсць пераклад.\n"
                                 "Пакажыце галоўную папку гульні — тую, дзе ляжыць яе exe.")
             return
         for gid in found:
@@ -728,7 +733,7 @@ class Window(QMainWindow):
                  f"пакуль ён усталяваны, гэтай мовы ў гульні не будзе.\n\nУсталяваць?")
         else:
             q = None                     # абнаўленне і «паставіць нанова» — без пытання
-        if q and QMessageBox.question(self, TITLE, q) != QMessageBox.Yes:
+        if q and QMessageBox.question(self, NAME, q) != QMessageBox.Yes:
             return
         self.run_queue([(gid, what)])
 
@@ -890,7 +895,7 @@ def selftest(out: str, catalog_src: str, apps: dict | None = None) -> int:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description=TITLE)
+    ap = argparse.ArgumentParser(description=f"{NAME} — {TITLE}")
     ap.add_argument("--catalog", default=catalog.CATALOG_URL)
     ap.add_argument("--selftest", metavar="OUT", help=argparse.SUPPRESS)
     args = ap.parse_args(argv)
