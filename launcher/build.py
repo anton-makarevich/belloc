@@ -7,7 +7,10 @@ OpenCV exe важыць пад 200 МБ, і --onefile распакоўваў б�
 
     python launcher/build.py            → local/launcher/belloc-launcher_<версія>.zip
 
-Праверка зборкі — `belloc.exe --selftest <шлях> --catalog <файл>` (гл. app.selftest):
+Іконка — icon.ico (16–256 px; белая «b» Bahnschrift Bold на чырвоным #c8102e): у exe праз
+--icon і побач для акна (app.ICON).
+
+Праверка зборкі —`belloc.exe --selftest <шлях> --catalog <файл>` (гл. app.selftest):
 усе рухавікі імпартуюцца, акно будуецца, каталог чытаецца.
 """
 from __future__ import annotations
@@ -67,6 +70,8 @@ def build() -> str:
            "--workpath", os.path.join(work, "pyi"), "--specpath", work,
            "--paths", os.path.join(ROOT, "core"), "--paths", HERE,
            *[x for m in engine_modules() for x in ("--hidden-import", m)],
+           "--icon", os.path.join(HERE, "icon.ico"),            # exe ў Правадніку і на панэлі задач
+           "--add-data", os.path.join(HERE, "icon.ico") + os.pathsep + ".",   # акно (app.ICON)
            "--exclude-module", "tkinter",
            *engine_args(), os.path.join(HERE, "app.py")]
     print("PyInstaller…")

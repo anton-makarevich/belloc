@@ -14,6 +14,7 @@
        "contents": "Перакладзены ўвесь тэкст… (1232 радкі)",     — што перакладзена (release.contents)
        "steam_buildid": "25928685",                          — пад якую версію гульні
        "exe": "PonyIsland.exe", "language_name": "Беларуская", "replaces": "Русский",   — null: асобная мова
+       "credits": "Нейрапераклад: мадэль …. Кіраўнік праекта: …",   — подпіс з game.json
        "page": "https://…/releases/tag/pony-island-v1.0",
        "package": {"url": "…/pony-island-1.0.zip", "sha256": "…", "size": 123},
        "probe": {…}}}}                                       — payload без strings:
@@ -331,6 +332,7 @@ def entry(loc: Loc, p: dict, pkg_path: str, url: str) -> dict:
                 strings=sum(len(v) for v in p["strings"].values())).split()),
             "steam_buildid": p.get("steam_buildid"), "exe": rel["exe"],
             "language_name": rel["language_name"], "replaces": rel.get("replaces"),
+            "credits": loc.raw.get("credits") or rel.get("credits"),
             "page": rel.get("url") or f"{RELEASES}/tag/{loc.id}-v{rel['version']}",
             "package": {"url": url, "sha256": sha256(pkg_path), "size": os.path.getsize(pkg_path)},
             "probe": probe}

@@ -27,6 +27,7 @@
    "exe": "007FirstLight.exe",
    "language_name": "Беларуская",
    "replaces": "Русский",
+   "credits": "Нейрапераклад: мадэль Claude (Anthropic). Кіраўнік праекта: Віталь Аляхновіч.",
    "page": "https://github.com/stopthatnoise/belloc/releases/tag/007-first-light-v1.1",
    "package": {
     "url": "https://github.com/stopthatnoise/belloc/releases/download/007-first-light-v1.1/007-first-light-1.1.zip",
@@ -68,6 +69,7 @@
    "exe": "TheGreatCircle.exe",
    "language_name": "Беларуская",
    "replaces": "Русский",
+   "credits": "Нейрапераклад: мадэль Claude (Anthropic). Кіраўнік праекта: Віталь Аляхновіч.",
    "page": "https://github.com/stopthatnoise/belloc/releases/tag/indiana-jones-great-circle-v0.9.1",
    "package": {
     "url": "https://github.com/stopthatnoise/belloc/releases/download/indiana-jones-great-circle-v0.9.1/indiana-jones-great-circle-0.9.1.zip",
@@ -115,6 +117,7 @@
    "exe": "PonyIsland.exe",
    "language_name": "Беларуская",
    "replaces": "Русский",
+   "credits": "Нейрапераклад: мадэль Claude (Anthropic). Кіраўнік праекта: Віталь Аляхновіч.",
    "page": "https://github.com/stopthatnoise/belloc/releases/tag/pony-island-v1.0",
    "package": {
     "url": "https://github.com/stopthatnoise/belloc/releases/download/pony-island-v1.0/pony-island-1.0.zip",
@@ -233,6 +236,7 @@
    "exe": "Probably Stolen.exe",
    "language_name": "Russian",
    "replaces": "Russian",
+   "credits": "Нейрапераклад: мадэль Claude (Anthropic). Кіраўнік праекта: Віталь Аляхновіч.",
    "page": "https://github.com/stopthatnoise/belloc/releases/tag/probably-stolen-v0.9",
    "package": {
     "url": "https://github.com/stopthatnoise/belloc/releases/download/probably-stolen-v0.9/probably-stolen-0.9.zip",
@@ -270,6 +274,7 @@
    "exe": "Carpenter.exe",
    "language_name": "Беларуская",
    "replaces": "Русский",
+   "credits": "Нейрапераклад: мадэль Claude (Anthropic). Кіраўнік праекта: Віталь Аляхновіч.",
    "page": "https://github.com/stopthatnoise/belloc/releases/tag/silver-pines-v1.1",
    "package": {
     "url": "https://github.com/stopthatnoise/belloc/releases/download/silver-pines-v1.1/silver-pines-1.1.zip",
@@ -297,5 +302,5 @@
    }
   }
  },
- "updated": "2026-11-11"
+ "updated": "2026-12-04"
 }
