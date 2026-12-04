@@ -21,7 +21,7 @@
 
 | гульня | пераклад |
 |---|---|
-| Silver Pines | **[1.1](https://github.com/stopthatnoise/belloc/releases/tag/silver-pines-v1.1)** |
+| Silver Pines | **[1.2](https://github.com/stopthatnoise/belloc/releases/tag/silver-pines-v1.2)** |
 | Pony Island | **[1.0](https://github.com/stopthatnoise/belloc/releases/tag/pony-island-v1.0)** |
 | 007 First Light | **[1.1](https://github.com/stopthatnoise/belloc/releases/tag/007-first-light-v1.1)** |
 | Indiana Jones and the Great Circle | **[0.9.1](https://github.com/stopthatnoise/belloc/releases/tag/indiana-jones-great-circle-v0.9.1)** — праверка ў гульні працягваецца |

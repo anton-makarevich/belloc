@@ -10,11 +10,11 @@
 
 ## Спампаваць
 
-Апошняя версія перакладу — **[1.1](https://github.com/stopthatnoise/belloc/releases/tag/silver-pines-v1.1)**, што змянілася — [CHANGELOG.md](CHANGELOG.md).
+Апошняя версія перакладу — **[1.2](https://github.com/stopthatnoise/belloc/releases/tag/silver-pines-v1.2)**, што змянілася — [CHANGELOG.md](CHANGELOG.md).
 
 - **[Лаўнчар belloc](https://github.com/stopthatnoise/belloc/releases/latest)** — сам знойдзе гульню, паставіць пераклад і будзе
   яго абнаўляць.
-- Або ўсталёўшчык толькі для гэтай гульні: з рэліза спампуйце `SilverPines_BE_1.1.zip`,
+- Або ўсталёўшчык толькі для гэтай гульні: з рэліза спампуйце `SilverPines_BE_1.2.zip`,
   запусціце exe і выберыце «Усталяваць». Пасля абнаўлення гульні ў Steam пераклад
   знікае — запусціце ўсталёўшчык (або лаўнчар) яшчэ раз.
 

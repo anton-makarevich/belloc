@@ -22147,20 +22147,20 @@
    },
    "engine": "unity-localization",
    "payload_schema": 1,
-   "version": "1.1",
-   "date": "2026-11-02",
-   "changes": "Рэдактура дыялогаў; літары І і Ў на экранах вынікаў і «Новай гульні+».",
-   "contents": "Перакладзена ўсё, што ёсць у моўных табліцах гульні: дыялогі, нататкі, прадметы, меню, падказкі (усяго радкоў: 3462). Надпісы, намаляваныя на тэкстурах (шыльды, коміксы), застаюцца англійскімі.",
-   "steam_buildid": "25964535",
+   "version": "1.2",
+   "date": "2026-12-04",
+   "changes": "Пераклад пад новую версію гульні: новыя радкі (у тым ліку налада хуткага меню), абноўленыя нататкі.",
+   "contents": "Перакладзена ўсё, што ёсць у моўных табліцах гульні: дыялогі, нататкі, прадметы, меню, падказкі (усяго радкоў: 3463). Надпісы, намаляваныя на тэкстурах (шыльды, коміксы), застаюцца англійскімі.",
+   "steam_buildid": "26489514",
    "exe": "Carpenter.exe",
    "language_name": "Беларуская",
    "replaces": "Русский",
    "credits": "Нейрапераклад: мадэль Claude (Anthropic). Кіраўнік праекта: Віталь Аляхновіч.",
-   "page": "https://github.com/stopthatnoise/belloc/releases/tag/silver-pines-v1.1",
+   "page": "https://github.com/stopthatnoise/belloc/releases/tag/silver-pines-v1.2",
    "package": {
-    "url": "https://github.com/stopthatnoise/belloc/releases/download/silver-pines-v1.1/silver-pines-1.1.zip",
-    "sha256": "4f2c5982d5eaf909e18e377ca5d03972af1af1f2ece031ba1f308f005c6a4f99",
-    "size": 98820
+    "url": "https://github.com/stopthatnoise/belloc/releases/download/silver-pines-v1.2/silver-pines-1.2.zip",
+    "sha256": "541d1c479832ab137d8f0500c67a4fe54a1db671930a286098ec29bdc28bd2a7",
+    "size": 98827
    },
    "probe": {
     "schema": 1,
@@ -22168,8 +22168,8 @@
     "game_id": "silver-pines",
     "game": "Silver Pines",
     "steam_appid": 2333000,
-    "steam_buildid": "25964535",
-    "version": "1.1",
+    "steam_buildid": "26489514",
+    "version": "1.2",
     "bundles_dir": "Carpenter_Data/StreamingAssets/aa/StandaloneWindows64",
     "locale": "ru",
     "font_bundles": [
@@ -22179,7 +22179,8 @@
     "data_dir": "Carpenter_Data",
     "font_assets": [
      "resources.assets"
-    ]
+    ],
+    "crc_catalog": null
    }
   }
  },
