@@ -65,6 +65,7 @@ from .install import paths
 
 CATALOG_URL = "https://raw.githubusercontent.com/stopthatnoise/belloc/main/catalog/catalog.json"
 RELEASES = "https://github.com/stopthatnoise/belloc/releases"
+FEEDBACK = "https://t.me/aliakhnovich"   # памылкі і пытанні гульцоў — Telegram-канал, не issues на GitHub
 CATALOG_FILE = os.path.join(ROOT, "catalog", "catalog.json")       # копія ў рэпазіторыі
 PUBLIC_KEY = "1d33b5d384a5588a3d497f6f9724ee3f587d6990b261128db38b1424e647d5ac"                                        # Ed25519, сыры ключ у hex
 SIG = ".sig"                                                        # catalog.json + SIG — подпіс

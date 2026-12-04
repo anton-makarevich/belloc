@@ -82,7 +82,8 @@ Windows можа папярэдзіць пра невядомага выдаўц
 → «Усё роўна выканаць». Праграма не падпісаная, бо гэта аматарскі праект.
 
 Пераклад зроблены пад версію гульні (Steam build) {buildid}.
-Новыя версіі і зваротная сувязь: {url}
+Новыя версіі: {url}
+Памылкі і пытанні пра пераклад — у Telegram: {feedback}
 """
 
 FILES_README = """{title} — ручная ўсталёўка
@@ -116,7 +117,8 @@ FILES_README = """{title} — ручная ўсталёўка
 на мове «{replaces}», пакуль не выйдзе новая версія перакладу.
 
 Пераклад зроблены пад версію гульні (Steam build) {buildid}.
-Новыя версіі і зваротная сувязь: {url}
+Новыя версіі: {url}
+Памылкі і пытанні пра пераклад — у Telegram: {feedback}
 """
 
 # радок гульні карацейшы за гэта ў праверцы ўцечак не лічыцца (імёны, «OK», «Yes»)
@@ -186,7 +188,7 @@ def readme(loc: Loc, p: dict, exe_name: str) -> str:
                       **{**p["release"], "date": catalog.show_date(p["release"]["date"])},
                       game=p["game"], game_exe=p["release"]["exe"], exe_name=exe_name,
                       menu=menu(rel), contents=rel["contents"].format(strings=n), how=rel["how"],
-                      buildid=p.get("steam_buildid"))
+                      buildid=p.get("steam_buildid"), feedback=catalog.FEEDBACK)
 
 
 def game_texts(loc: Loc) -> set[str]:
@@ -240,7 +242,7 @@ def build_files(loc: Loc, engine, p: dict, name: str, out_dir: str) -> str | Non
     text = no_build(tpl, p).format(**{**p["release"], "date": catalog.show_date(p["release"]["date"])},
                       game=p["game"], game_exe=p["release"]["exe"], menu=menu(rel),
                       contents=rel["contents"].format(strings=n), buildid=p.get("steam_buildid"),
-                      files_dir=rel_dir, top_dir=rel_dir.split("/")[0])
+                      files_dir=rel_dir, top_dir=rel_dir.split("/")[0], feedback=catalog.FEEDBACK)
     zpath = os.path.join(out_dir, f"{name}_files.zip")
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
         for dirpath, _, names in os.walk(tmp):

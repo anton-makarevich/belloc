@@ -1,14 +1,14 @@
 {
  "schema": 1,
  "launcher": {
-  "version": "0.5.2",
+  "version": "0.5.3",
   "date": "2026-12-04",
-  "changes": "лаўнчар пазнае Frostpunk",
-  "page": "https://github.com/stopthatnoise/belloc/releases/tag/launcher-v0.5.2",
+  "changes": "пытанні і памылкі ў перакладах — у Telegram-канал aliakhnovich",
+  "page": "https://github.com/stopthatnoise/belloc/releases/tag/launcher-v0.5.3",
   "package": {
-   "url": "https://github.com/stopthatnoise/belloc/releases/download/launcher-v0.5.2/belloc-launcher_0.5.2.zip",
-   "sha256": "728647f2a43ebe34de0a3cd180f81323c6ea22e303cacc4e5e737384fa8709be",
-   "size": 108480926
+   "url": "https://github.com/stopthatnoise/belloc/releases/download/launcher-v0.5.3/belloc-launcher_0.5.3.zip",
+   "sha256": "73049862663fdfb25c5448160ae26abf5a03160a5b472f36e728fae7896e847c",
+   "size": 108480621
   }
  },
  "games": {

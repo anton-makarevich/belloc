@@ -548,6 +548,13 @@ class Window(QMainWindow):
         bl.addSpacing(8)
         self.status = plain("", "status")
         bl.addWidget(self.status, 1)
+        ask = QPushButton("Пытанні і памылкі — у Telegram")
+        ask.setObjectName("ghost")
+        ask.setCursor(Qt.PointingHandCursor)
+        ask.setToolTip(catalog.FEEDBACK)
+        ask.clicked.connect(lambda: QDesktopServices.openUrl(QUrl(catalog.FEEDBACK)))
+        bl.addWidget(ask)
+        bl.addSpacing(8)
         bl.addWidget(plain(f"Лаўнчар {VERSION}", "status"))
 
         body = QWidget()
