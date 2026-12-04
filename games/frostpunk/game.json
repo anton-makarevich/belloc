@@ -1,0 +1,47 @@
+{
+ "name": "Frostpunk",
+ "engine": "liquid",
+ "_about": "Liquid Engine (11 bit studios). Беларуская — асобная мова ў меню (на месцы схаванай Portuguese), руская і астатнія не мяняюцца. Падказкі — руская і польская (мова распрацоўшчыка). Ацэнка — RESEARCH.md.",
+ "steam_appid": 323190,
+ "source_lang": "en",
+ "hint_lang": "ru",
+ "extra_hints": [
+  "pl"
+ ],
+ "credits": "Нейрапераклад: мадэль Claude (Anthropic). Кіраўнік праекта: Віталь Аляхновіч.",
+ "lint_args": [
+  "--tag-re",
+  "\\|(?:#[^|\\n]*|[A-Za-z_][A-Za-z0-9_]*)\\||<[A-Z/]+>"
+ ],
+ "liquid": {
+  "pack": "localizations",
+  "common": "common",
+  "langs": {
+   "en": "english",
+   "ru": "russian",
+   "pl": "polish"
+  },
+  "_slot": "схаваная мова гульні: ёсць у коде і архіве, але не ў спісе меню; правілы шрыфтоў — як у рускай",
+  "slot": {
+   "lang": "Portuguese",
+   "native": "Беларуская",
+   "name_key": "UI/Menu/Settings/LanguageNames/Portuguese",
+   "fonts_like": "Russian"
+  },
+  "_fonts": "шрыфты з кірыліцай: у іх дадаюцца гліфы І і Ў (псеўданімы I і Ŭ); notosanscjksc — josefin у рускай і ў нас (меню)",
+  "fonts": [
+   "fonts/_system.ttf.binfont",
+   "fonts/baron.otf.binfont",
+   "fonts/opensans-regular.ttf.binfont",
+   "fonts/playfair.ttf.binfont",
+   "fonts/playfairbold.ttf.binfont",
+   "fonts/playfairregular.ttf.binfont",
+   "fonts/robotoslab-regular.ttf.binfont",
+   "fonts/robotoslab-bold.ttf.binfont",
+   "fonts/notosanscjksc-medium.otf.binfont"
+  ],
+  "_skip": "службовыя радкі, якіх гулец не бачыць: у арыгінале і ў рускай яны аднолькавыя",
+  "skip": "^\\[(?:NOT USED|TO BE REMOVED|DO NOT TRANSLATE)",
+  "skip_keys": "^(?:TEST_|DEMO/)"
+ }
+}

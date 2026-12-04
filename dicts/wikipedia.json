@@ -1,6 +1,16 @@
 {
  "_about": "Назвы артыкулаў Вікіпедыі: мова арыгінала → be/ru (інтэрвікі). Назвы і desc — з Вікіпедыі, CC BY-SA 4.0; qid, type, sex, be_label, tarask і запісы wd: — з Вікіданых, CC0; note — нашы заўвагі. Папаўняецца: python -m belloc wiki <назва>",
  "entries": {
+  "en:A Christmas Carol": {
+   "be": null,
+   "ru": "Рождественская песнь в прозе",
+   "desc": "1843 novella by Charles Dickens",
+   "qid": "Q62879",
+   "type": "literary work",
+   "tarask": "Калядная гісторыя",
+   "note": "",
+   "checked": "2026-12-04"
+  },
   "en:Adolf Hitler": {
    "be": "Адольф Гітлер",
    "ru": "Гитлер, Адольф",
@@ -508,6 +518,15 @@
    "type": "family name",
    "note": "",
    "checked": "2026-11-20"
+  },
+  "en:Panopticon": {
+   "be": "Паноптыкон",
+   "ru": "Паноптикум",
+   "desc": "Prison design",
+   "qid": "Q828310",
+   "type": "architectural style",
+   "note": "",
+   "checked": "2026-12-04"
   },
   "en:Passetto di Borgo": {
    "be": "Пасета",
