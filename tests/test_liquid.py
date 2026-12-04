@@ -304,6 +304,32 @@ class LiquidTest(unittest.TestCase):
         self.assertEqual(f.cps, sorted(set(lean) - {0xFE} | {0x16D}))
         self.assertEqual(len(ink_rows(f, 0x16D)), 15)
 
+    def test_binfont_guard(self):
+        # атлас па-за патрэбнымі гліфамі — у «рэштках» (як месцы літар-запасаў у сапраўдных
+        # шрыфтах): гульня чытае і піксель вакол гліфа, таму вакол новай літары мусяць быць
+        # нулі, а не рэшткі (інакш — плямкі па краі літары)
+        data = bytearray(FONT)
+        f = binfont.Font(data)
+        keep = set()
+        for cp in (0x41, 0x423, 0x419, 0x443, 0x439):
+            x0, y0, x1, y1 = f.box(f.glyph(f.index(cp)))
+            keep |= {(x, y) for y in range(y0 - 1, y1 + 1) for x in range(x0 - 1, x1 + 1)}
+        for y in range(f.heights[0]):
+            for x in range(binfont.WIDTH):
+                if (x, y) not in keep:
+                    at = f.pages[0] + (y * binfont.WIDTH + x) * 4
+                    data[at:at + 3] = bytes((255, 255, 255))
+        binfont.patch(data, {"ŭ": "уй", "Ŭ": "УЙ"}, "þŴ")
+        f = binfont.Font(data)
+        for cp in (0x16C, 0x16D):
+            g = f.glyph(f.index(cp))
+            x0, y0, x1, y1 = f.box(g)
+            page = f.pages[g[8]]
+            ring = [bytes(f.data[page + (y * binfont.WIDTH + x) * 4:page + (y * binfont.WIDTH + x) * 4 + 3])
+                    for y in range(y0 - 1, y1 + 1) for x in range(x0 - 1, x1 + 1)
+                    if not (y0 <= y < y1 and x0 <= x < x1)]
+            self.assertTrue(all(p == bytes(3) for p in ring), chr(cp))
+
     def test_refit(self):
         data = bytearray(FONT)
         raw = loose(data)

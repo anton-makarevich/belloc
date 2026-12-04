@@ -90,7 +90,9 @@ def compose(font: Font, base: int, mark: int) -> tuple[list[bytearray], list]:
     gap = next((k for k in range(len(ink) - 1) if ink[k + 1] - ink[k] > 1), None)
     if gap is None:
         raise ValueError(f"U+{mark:04X}: не знайшла дужкі над літарай")
-    cut = (ink[gap] + ink[gap + 1] + 1) // 2           # сярэдзіна прамежку паміж дужкай і літарай
+    # дужка з адным радком поля пад ёй: ніжэй у полі ўжо відаць засечкі «и», і на мяжы з
+    # полем «у» білінейная выбарка дае рыскі; але не ніжэй за сярэдзіну прамежку
+    cut = min(ink[gap] + 2, (ink[gap] + ink[gap + 1] + 1) // 2)
     breve = sa[:cut]
     ox = round(sgx + (b[4] - s[4]) / 2 - bgx)           # дужка — па цэнтры (паводле advance)
     oy = round(sgy - bgy)
@@ -99,12 +101,22 @@ def compose(font: Font, base: int, mark: int) -> tuple[list[bytearray], list]:
     w = max(bw, ox + sw) - minx
     h = max(len(ba), oy + cut) - miny
     rows = [bytearray(w * 4) for _ in range(h)]
+    # верхнія радкі поля «у» (не бліжэй за 2 да яе фарбы) — шэрыя (m, m, m): на шве з полем
+    # дужкі каналы двух палёў пры білінейнай выбарцы змешваюцца ў медыяну > 127 (рыскі),
+    # а шэры піксель з любым іншым не дае больш за іх медыяны. Краёў фарбы гэта не чапае
+    first = next((y for y, row in enumerate(ba) if _ink(row)), 0)
+    for row in ba[:max(0, first - 1)]:
+        for i in range(0, len(row), 4):
+            m = sorted(row[i:i + 3])[1]
+            row[i:i + 3] = bytes((m, m, m))
     for y, row in enumerate(ba):
         rows[y - miny][-minx * 4:(-minx + bw) * 4] = row
-    for y, row in enumerate(breve):
-        dst = rows[y + oy - miny]
+    for y, row in enumerate(breve):         # аб'яднанне палёў: піксель цалкам з той літары, дзе
+        dst = rows[y + oy - miny]           # медыяна большая (max па каналах дае рыскі каля дужкі)
         at = (ox - minx) * 4
-        dst[at:at + len(row)] = bytes(map(max, dst[at:at + len(row)], row))
+        for i in range(0, len(row), 4):
+            if sorted(row[i:i + 3])[1] > sorted(dst[at + i:at + i + 3])[1]:
+                dst[at + i:at + i + 4] = row[i:i + 4]
     right = max(b[1] - bx0, ox + (s[1] - sx0)) - minx
     bottom = max(b[3] - by0, oy + cut) - miny
     return rows, [right, bottom, b[4], bgx + minx, bgy + miny]
@@ -173,10 +185,16 @@ def patch(data: bytearray, glyphs: dict[str, str], spare: str = "") -> tuple[int
             if not spares:
                 continue
             i, moved = font.index(spares.pop(0)), True
+        # з рамкай GUARD з нулёў: гульня чытае і піксель вакол гліфа, а там былі б рэшткі
+        # старой літары-запаса (на складзенай літары — плямкі па краі)
+        pad = bytes(GUARD * 4)
+        rows = [bytearray(len(rows[0]) + 2 * len(pad))] * GUARD + \
+               [pad + row + pad for row in rows] + [bytearray(len(rows[0]) + 2 * len(pad))] * GUARD
         p, x, y = atlas.take(len(rows[0]) // 4, len(rows))
         base = font.pages[p] + (y * WIDTH + x) * 4
         for k, row in enumerate(rows):
             data[base + k * ROW:base + k * ROW + len(row)] = row
+        x, y = x + GUARD, y + GUARD
         junk = font.glyph(i)[9]
         font.set_glyph(i, [float(x), x + w, float(y), y + h, adv, bx, by, cp, p, junk])
         font.cps[i] = cp
