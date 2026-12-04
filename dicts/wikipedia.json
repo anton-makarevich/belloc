@@ -278,6 +278,15 @@
    "note": "у Indiana Jones — заняпалыя анёлы",
    "checked": "2026-11-11"
   },
+  "en:Fimbulwinter": {
+   "be": null,
+   "ru": "Фимбульветр",
+   "desc": "Norse mythological event preceding Ragnarök",
+   "qid": "Q741922",
+   "type": "mythological event",
+   "note": "",
+   "checked": "2026-12-04"
+  },
   "en:Florence Nightingale": {
    "be": "Флорэнс Найцінгейл",
    "ru": "Найтингейл, Флоренс",
@@ -287,6 +296,15 @@
    "sex": "ж",
    "note": "",
    "checked": "2026-11-11"
+  },
+  "en:French Academy of Sciences": {
+   "be": "Французская акадэмія навук",
+   "ru": "Французская академия наук",
+   "desc": "French learned society",
+   "qid": "Q188771",
+   "type": "academy of sciences, archives, national academy",
+   "note": "",
+   "checked": "2026-12-04"
   },
   "en:Führer": {
    "be": "Фюрар",
@@ -456,6 +474,15 @@
    "note": "у Indiana Jones — Хуфу (егіпецкае імя; Хеопс — грэчаскае)",
    "checked": "2026-11-11"
   },
+  "en:Krakatoa": {
+   "be": "Кракатаў",
+   "ru": "Кракатау",
+   "desc": "Volcanic caldera in the Sunda Strait, Indonesia",
+   "qid": "Q82613",
+   "type": "caldera, former island",
+   "note": "",
+   "checked": "2026-12-04"
+  },
   "en:Kriegsmarine": {
    "be": "Крыгсмарынэ",
    "ru": "Кригсмарине",
@@ -545,6 +572,15 @@
    "qid": "Q1151014",
    "note": "у Indiana Jones — мітрэум",
    "checked": "2026-11-11"
+  },
+  "en:Mount Tambora": {
+   "be": "Тамбора",
+   "ru": "Тамбора",
+   "desc": "Active stratovolcano on Sumbawa, Indonesia",
+   "qid": "Q168714",
+   "type": "caldera, mountain, stratovolcano",
+   "note": "",
+   "checked": "2026-12-04"
   },
   "en:Nephilim": {
    "be": null,
@@ -636,6 +672,15 @@
    "sex": "м",
    "note": "",
    "checked": "2026-11-11"
+  },
+  "en:Ragnarök": {
+   "be": "Рагнарок",
+   "ru": "Рагнарёк",
+   "desc": "End times in Norse mythology",
+   "qid": "Q170148",
+   "type": "doomsday, fictional battle, mythological event",
+   "note": "",
+   "checked": "2026-12-04"
   },
   "en:Raiders of the Lost Ark": {
    "be": "Шукальнікі страчанага каўчэга",
@@ -841,6 +886,24 @@
    "type": "organisms known by a particular common name",
    "note": "",
    "checked": "2026-11-11"
+  },
+  "en:University of Cambridge": {
+   "be": "Кембрыджскі ўніверсітэт",
+   "ru": "Кембриджский университет",
+   "desc": "Public collegiate university in England",
+   "qid": "Q35794",
+   "type": "collegiate university, educational organization, public research university",
+   "note": "",
+   "checked": "2026-12-04"
+  },
+  "en:University of Oxford": {
+   "be": "Оксфардскі ўніверсітэт",
+   "ru": "Оксфордский университет",
+   "desc": "Collegiate research university in England",
+   "qid": "Q34433",
+   "type": "collegiate university, educational organization, exempt charity",
+   "note": "",
+   "checked": "2026-12-04"
   },
   "en:Ur": {
    "be": "Ур",

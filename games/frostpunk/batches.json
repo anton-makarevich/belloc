@@ -1,5 +1,5 @@
 {
- "_about": "Пачкі Frostpunk. Хваля 0 — проба стылю (~300 радкоў з розных пластоў, выпадковы зрэз). Хваля 1 — інтэрфейс і назвы: тэрміны, будынкі, законы, тэхналогіі. Хваля 2 — апісанні сістэм гульні (templates, падказкі, рэжымы). Хваля 3 — сюжэт: рашэнні і падзеі, паведамленні, карта, рэплікі жыхароў. Радок бярэ ПЕРШАЯ пачка ў парадку файла; маршрутызацыя па ключы гульні — праз `note` (ctx). Пачкі хвалі 3 — чарнавыя: messages і oneliners (па 14–15 тыс. слоў) дзеляцца перад хваляй; групы рашэнняў (dl-*) — па службовых папках сцэнарыяў у ключы.",
+ "_about": "Пачкі Frostpunk. Хваля 0 — проба стылю (~300 радкоў з розных пластоў, выпадковы зрэз). Хваля 1 — інтэрфейс і назвы: тэрміны, будынкі, законы, тэхналогіі. Хваля 2 — апісанні сістэм гульні (templates, падказкі, рэжымы). Хваля 3 — сюжэт: рашэнні і падзеі, паведамленні, карта, рэплікі жыхароў. Радок бярэ ПЕРШАЯ пачка ў парадку файла; маршрутызацыя па ключы гульні — праз `note` (ctx). messages і oneliners (па 14–15 тыс. слоў) падзелены на тры пачкі кожная (2026-12-04); групы рашэнняў (dl-*) — па службовых папках сцэнарыяў у ключы.",
  "_repeats": [
   {
    "tables": "^(?:generated/(?:dilemmas|templates|messages|quests|cinematics|worldmap|modifiers|endlessmode|scenarios)|oneliners/)",
@@ -138,9 +138,29 @@
    }
   ]
  },
+ "messages-builders": {
+  "wave": 3,
+  "title": "Паведамленні: «Апошняя восень», «Падзенне Вінтэрхоўма», «На краі»",
+  "rows": [
+   {
+    "table": "generated/messages",
+    "note": "^ctx: Generated/MessagesConfig/Messages/(?:Builders|Abilities/|Consequences/|Reconquest/|Winterhome Scenario/)"
+   }
+  ]
+ },
+ "messages-main": {
+  "wave": 3,
+  "title": "Паведамленні: галоўны сюжэт, сцэнарыі, агульныя",
+  "rows": [
+   {
+    "table": "generated/messages",
+    "note": "^ctx: Generated/MessagesConfig/Messages/(?!Tutorial/)"
+   }
+  ]
+ },
  "messages": {
   "wave": 3,
-  "title": "Паведамленні і навучанне",
+  "title": "Навучанне",
   "rows": [
    {
     "tables": "^(?:generated/messages|messages)$"
@@ -156,9 +176,27 @@
    }
   ]
  },
+ "oneliners-morning": {
+  "wave": 3,
+  "title": "Рэплікі: ранішнія і на законы",
+  "rows": [
+   {
+    "tables": "^oneliners/(?:morningoneliners|winterhomemorningoneliners|sociotechreactions)$"
+   }
+  ]
+ },
+ "oneliners-scenarios": {
+  "wave": 3,
+  "title": "Рэплікі: сцэнарыі",
+  "rows": [
+   {
+    "tables": "^oneliners/(?:scenariobuilders|scenarioreconquest|scenariotechheaven|scenariorefugees|winterhomescenario)$"
+   }
+  ]
+ },
  "oneliners": {
   "wave": 3,
-  "title": "Рэплікі жыхароў",
+  "title": "Рэплікі: астатнія",
   "rows": [
    {
     "tables": "^oneliners/"
