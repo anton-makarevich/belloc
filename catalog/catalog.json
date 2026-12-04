@@ -21935,6 +21935,73 @@
     "source_lang": "en"
    }
   },
+  "frostpunk": {
+   "name": "Frostpunk",
+   "stores": {
+    "steam": 323190
+   },
+   "engine": "liquid",
+   "payload_schema": 1,
+   "version": "0.9",
+   "date": "2026-12-04",
+   "changes": "Першы выпуск: увесь тэкст гульні і DLC — 22 744 радкі. Беларуская — асобнай мовай у наладах.",
+   "contents": "Перакладзены ўвесь тэкст гульні і DLC: сцэнарыі, законы і падзеі, будынкі, рэплікі жыхароў, інтэрфейс, меню, субтытры (усяго радкоў: 22744). Па-англійску застаюцца спіс аўтараў у тытрах і надпісы, намаляваныя на тэкстурах. У гульні пераклад правераны выбарачна — пішыце, калі нешта не так.",
+   "steam_buildid": "20303936",
+   "exe": "Frostpunk.exe",
+   "language_name": "Беларуская",
+   "replaces": null,
+   "credits": "Нейрапераклад: мадэль Claude (Anthropic). Кіраўнік праекта: Віталь Аляхновіч.",
+   "page": "https://github.com/stopthatnoise/belloc/releases/tag/frostpunk-v0.9",
+   "package": {
+    "url": "https://github.com/stopthatnoise/belloc/releases/download/frostpunk-v0.9/frostpunk-0.9.zip",
+    "sha256": "8b26f5d625e5499d4f5d611db5094676d23ddf2854e69bdd8fa97e2feb937ba1",
+    "size": 752222
+   },
+   "probe": {
+    "schema": 1,
+    "engine": "liquid",
+    "game_id": "frostpunk",
+    "game": "Frostpunk",
+    "steam_appid": 323190,
+    "steam_buildid": "20303936",
+    "version": "0.9",
+    "liquid": {
+     "pack": "localizations",
+     "common": "common",
+     "source": "english",
+     "slot": {
+      "lang": "Portuguese",
+      "native": "Беларуская",
+      "name_key": "UI/Menu/Settings/LanguageNames/Portuguese",
+      "fonts_like": "Russian"
+     },
+     "letters": {
+      "І": "I",
+      "і": "i",
+      "Ў": "Ŭ",
+      "ў": "ŭ",
+      "’": "'"
+     },
+     "fonts": [
+      "fonts/_system.ttf.binfont",
+      "fonts/baron.otf.binfont",
+      "fonts/opensans-regular.ttf.binfont",
+      "fonts/playfair.ttf.binfont",
+      "fonts/playfairbold.ttf.binfont",
+      "fonts/playfairregular.ttf.binfont",
+      "fonts/robotoslab-regular.ttf.binfont",
+      "fonts/robotoslab-bold.ttf.binfont",
+      "fonts/notosanscjksc-medium.otf.binfont"
+     ],
+     "glyphs": {
+      "ŭ": "уй",
+      "Ŭ": "УЙ"
+     },
+     "spare": "þÞðÐŴŵŶŷĦħŊŋŦŧĸĿŀŉĲĳĈĉĜĝĤĥĴĵŜŝ"
+    },
+    "source_lang": "en"
+   }
+  },
   "indiana-jones-great-circle": {
    "name": "Indiana Jones and the Great Circle",
    "stores": {
