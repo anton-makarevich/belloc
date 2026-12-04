@@ -329,6 +329,64 @@
    "bel": "служачыя адміністрацыі",
    "gender": "мн",
    "note": "На краі; Administration як раздзел законаў — Кіраванне"
+  },
+  "Great Frost": {
+   "bel": "Вялікі Мароз",
+   "gender": "м",
+   "note": "як White Frost = Белы Мароз"
+  },
+  "Christmas": {
+   "bel": "Каляды",
+   "gender": "мн",
+   "note": "Р. скл. Каляд"
+  },
+  "Dark Years": {
+   "bel": "Цёмныя гады",
+   "gender": "мн",
+   "note": "назва эпохі, з вялікай"
+  },
+  "Captain's Log": {
+   "bel": "Журнал капітана",
+   "gender": "м"
+  },
+  "Relief Expedition": {
+   "bel": "экспедыцыя дапамогі",
+   "gender": "ж"
+  },
+  "Dreadnought": {
+   "bel": "Дрэдноўт",
+   "gender": "м",
+   "note": "наш карабель — з вялікай; дрэдноўт як тып — з малой"
+  },
+  "Snow rover": {
+   "bel": "снегаход",
+   "gender": "м",
+   "note": "Reconquest"
+  },
+  "Snowcat": {
+   "bel": "гусенічны снегаход",
+   "gender": "м",
+   "note": "каб не зліваўся са snow rover"
+  },
+  "Royal Society": {
+   "bel": "Каралеўскае таварыства",
+   "gender": "н",
+   "note": "be-wiki"
+  },
+  "Boer War": {
+   "bel": "англа-бурская вайна",
+   "gender": "ж",
+   "note": "be-wiki"
+  },
+  "New Poor Law": {
+   "bel": "Новы закон аб бедных",
+   "gender": "м",
+   "note": "workhouses = працоўныя дамы"
+  },
+  "Public enemy": {
+   "bel": "вораг грамадства",
+   "gender": "м",
+   "note": "не «вораг народа»"
   }
  },
  "_temperature": "Узроўні цяпла ў будынках і на вуліцы",
@@ -503,6 +561,24 @@
   "Claire": {
    "bel": "Клэр",
    "gender": "ж"
+  },
+  "Euphemia MacLachlan": {
+   "bel": "Юфімія Маклахлан",
+   "gender": "ж"
+  },
+  "Lord Craven": {
+   "bel": "лорд Крэйвен",
+   "gender": "м"
+  },
+  "Nansen": {
+   "bel": "Нансен",
+   "gender": "м",
+   "note": "be-wiki"
+  },
+  "Dickens": {
+   "bel": "Дзікенс",
+   "gender": "м",
+   "note": "be-wiki"
   }
  },
  "resources": {
@@ -1465,6 +1541,81 @@
    "bel": "Скалы",
    "gender": "мн",
    "note": "карта Бясконцага рэжыму"
+  },
+  "Site 120": {
+   "bel": "Пляцоўка 120",
+   "gender": "ж",
+   "note": "і іншыя Site N Builders: Пляцоўка 113, 107, 41"
+  },
+  "Trail Bend": {
+   "bel": "Паварот сцежкі",
+   "gender": "м"
+  },
+  "White Pass": {
+   "bel": "Белы перавал",
+   "gender": "м",
+   "note": "Pass = перавал"
+  },
+  "Black Spire": {
+   "bel": "Чорны шпіль",
+   "gender": "м"
+  },
+  "South Pass": {
+   "bel": "Паўднёвы перавал",
+   "gender": "м"
+  },
+  "Misty Valley": {
+   "bel": "Туманная даліна",
+   "gender": "ж"
+  },
+  "Snow Burrows": {
+   "bel": "Снежныя норы",
+   "gender": "мн"
+  },
+  "Ice Crevasse": {
+   "bel": "Ледзяная расколіна",
+   "gender": "ж"
+  },
+  "Deep Hollow": {
+   "bel": "Глыбокая лагчына",
+   "gender": "ж"
+  },
+  "Rock Ridge": {
+   "bel": "Каменны грэбень",
+   "gender": "м",
+   "note": "у адным радку en — Rock Bridge"
+  },
+  "Iron Bank": {
+   "bel": "Жалезны банк",
+   "gender": "м"
+  },
+  "Nansen's Storm Watch": {
+   "bel": "Штармавы дазор Нансена",
+   "gender": "м"
+  },
+  "Exile Colony": {
+   "bel": "Калонія выгнанцаў",
+   "gender": "ж",
+   "note": "Victims Colony = Калонія ахвяр"
+  },
+  "Liverpool": {
+   "bel": "Ліверпул",
+   "gender": "м",
+   "note": "be-wiki; New Liverpool = Новы Ліверпул"
+  },
+  "Weather Station": {
+   "bel": "Метэаралагічная станцыя",
+   "gender": "ж",
+   "note": "месца на карце"
+  },
+  "Bridge to Winterhome": {
+   "bel": "Мост да Вінтэрхоўма",
+   "gender": "м"
+  },
+  "Crève-neige": {
+   "bel": "Crève-neige",
+   "gender": "м",
+   "note": "лацінкай, лакаматыў"
   }
  },
  "scenarios": {

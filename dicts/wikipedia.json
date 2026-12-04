@@ -76,6 +76,15 @@
    "note": "у Indiana Jones — ашанінка",
    "checked": "2026-11-11"
   },
+  "en:Aunt Sally": {
+   "be": null,
+   "ru": "Тётушка Салли",
+   "desc": "Traditional English pub game",
+   "qid": "Q4821998",
+   "type": "game, pub game, sport",
+   "note": "",
+   "checked": "2026-12-04"
+  },
   "en:Basra": {
    "be": "Басра",
    "ru": "Басра",
@@ -94,6 +103,15 @@
    "sex": "м",
    "note": "",
    "checked": "2026-11-11"
+  },
+  "en:Birmingham": {
+   "be": "Бірмінгем",
+   "ru": "Бирмингем",
+   "desc": "City in the West Midlands, England",
+   "qid": "Q2256",
+   "type": "city of the United Kingdom, college town, metropolis",
+   "note": "",
+   "checked": "2026-12-04"
   },
   "en:Blackshirts": {
    "be": "Чорнакашульнікі",
@@ -188,6 +206,25 @@
    "note": "горад і правінцыя — Чачапояс (Indiana Jones)",
    "checked": "2026-11-11"
   },
+  "en:Charles Dickens": {
+   "be": "Чарлз Дзікенс",
+   "ru": "Диккенс, Чарльз",
+   "desc": "English writer and journalist (1812–1870)",
+   "qid": "Q5686",
+   "type": "human",
+   "sex": "м",
+   "note": "",
+   "checked": "2026-12-04"
+  },
+  "en:Christmas": {
+   "be": "Нараджэнне Хрыстова",
+   "ru": "Рождество Христово",
+   "desc": "Christian holiday usually on December 25",
+   "qid": "Q19809",
+   "type": "Christian holy day, federal holiday in the United States, public holiday",
+   "note": "",
+   "checked": "2026-12-04"
+  },
   "en:Cloaca Maxima": {
    "be": "Вялікая Клаака",
    "ru": "Большая Клоака",
@@ -224,6 +261,23 @@
    "note": "у Indiana Jones — Бельведэрскі двор",
    "checked": "2026-11-11"
   },
+  "en:Couloir": {
+   "be": null,
+   "ru": "Кулуар",
+   "desc": "Steep, narrow mountain gully",
+   "qid": "Q1136963",
+   "note": "",
+   "checked": "2026-12-04"
+  },
+  "en:Cricket": {
+   "be": "Крыкет",
+   "ru": "Крикет",
+   "desc": "Team sport played with a bat and ball",
+   "qid": "Q5375",
+   "type": "type of sport",
+   "note": "",
+   "checked": "2026-12-04"
+  },
   "en:Cuneiform": {
    "be": "Клінапіс",
    "ru": "Клинопись",
@@ -247,6 +301,15 @@
    "desc": "Automatic mechanical calculator",
    "qid": "Q628007",
    "type": "mechanical calculator",
+   "note": "",
+   "checked": "2026-12-04"
+  },
+  "en:Edinburgh": {
+   "be": "Эдынбург",
+   "ru": "Эдинбург",
+   "desc": "Capital city of Scotland",
+   "qid": "Q23436",
+   "type": "big city, city of the United Kingdom, college town",
    "note": "",
    "checked": "2026-12-04"
   },
@@ -303,6 +366,16 @@
    "desc": "French learned society",
    "qid": "Q188771",
    "type": "academy of sciences, archives, national academy",
+   "note": "",
+   "checked": "2026-12-04"
+  },
+  "en:Fridtjof Nansen": {
+   "be": "Фрыцьёф Нансен",
+   "ru": "Нансен, Фритьоф",
+   "desc": "Norwegian explorer and Nobel Peace Prize laureate (1861–1930)",
+   "qid": "Q72292",
+   "type": "human",
+   "sex": "м",
    "note": "",
    "checked": "2026-12-04"
   },
@@ -519,6 +592,15 @@
    "note": "",
    "checked": "2026-12-04"
   },
+  "en:Liverpool": {
+   "be": "Ліверпул",
+   "ru": "Ливерпуль",
+   "desc": "City in Merseyside, England",
+   "qid": "Q24826",
+   "type": "big city, city",
+   "note": "",
+   "checked": "2026-12-04"
+  },
   "en:Machu Picchu": {
    "be": "Мачу-Пікчу",
    "ru": "Мачу-Пикчу",
@@ -591,6 +673,16 @@
    "note": "у Indiana Jones — нефілімы",
    "checked": "2026-11-11"
   },
+  "en:Nikola Tesla": {
+   "be": "Нікола Тэсла",
+   "ru": "Тесла, Никола",
+   "desc": "Serbian-American engineer and inventor (1856–1943)",
+   "qid": "Q9036",
+   "type": "human",
+   "sex": "м",
+   "note": "",
+   "checked": "2026-12-04"
+  },
   "en:Nineveh": {
    "be": "Ніневія",
    "ru": "Ниневия",
@@ -615,6 +707,16 @@
    "desc": "City and council area in Nottinghamshire, England",
    "qid": "Q41262",
    "type": "big city, city, county town",
+   "note": "",
+   "checked": "2026-12-04"
+  },
+  "en:Ocean liner": {
+   "be": null,
+   "ru": "Океанский лайнер",
+   "desc": "Type of passenger ship",
+   "qid": "Q697196",
+   "type": "ship type",
+   "tarask": "акіянскі ляйнэр",
    "note": "",
    "checked": "2026-12-04"
   },
@@ -660,6 +762,15 @@
    "desc": "City and unitary authority in Devon, England",
    "qid": "Q43382",
    "type": "big city, city, civil parish",
+   "note": "",
+   "checked": "2026-12-04"
+  },
+  "en:Poor Law Amendment Act 1834": {
+   "be": null,
+   "ru": "Закон о бедных (1834)",
+   "desc": "Act of the Parliament of the United Kingdom",
+   "qid": "Q3131141",
+   "type": "Public General Act of the Parliament of the United Kingdom",
    "note": "",
    "checked": "2026-12-04"
   },
@@ -719,6 +830,15 @@
    "note": "",
    "checked": "2026-11-11"
   },
+  "en:Royal Society": {
+   "be": "Лонданскае каралеўскае таварыства",
+   "ru": "Лондонское королевское общество",
+   "desc": "British learned society",
+   "qid": "Q123885",
+   "type": "academy of sciences, learned society, national academy",
+   "note": "",
+   "checked": "2026-12-04"
+  },
   "en:Saint Peter": {
    "be": "Пётр (апостал)",
    "ru": "Апостол Пётр",
@@ -758,6 +878,17 @@
    "note": "",
    "checked": "2026-11-11"
   },
+  "en:Second Boer War": {
+   "be": null,
+   "ru": "Вторая англо-бурская война",
+   "desc": "1899–1902 war in South Africa",
+   "qid": "Q215112",
+   "type": "war",
+   "be_label": "Другая англа-бурская вайна",
+   "tarask": "Другая англа-бурская вайна",
+   "note": "",
+   "checked": "2026-12-04"
+  },
   "en:Shanghai": {
    "be": "Шанхай",
    "ru": "Шанхай",
@@ -775,6 +906,15 @@
    "type": "Catholic church building, chapel, cultural property",
    "note": "",
    "checked": "2026-11-11"
+  },
+  "en:Snowcat": {
+   "be": null,
+   "ru": "Ратрак",
+   "desc": "Enclosed-cab, truck-sized, fully tracked vehicle designed for over-snow travel",
+   "qid": "Q17242",
+   "type": "vehicle functional class",
+   "note": "",
+   "checked": "2026-12-04"
   },
   "en:St. Peter's Basilica": {
    "be": "Сабор Святога Пятра",
@@ -959,6 +1099,14 @@
    "type": "armed forces",
    "note": "",
    "checked": "2026-11-11"
+  },
+  "en:Workhouse": {
+   "be": null,
+   "ru": "Работный дом",
+   "desc": "Institution for those unable to support themselves",
+   "qid": "Q628155",
+   "note": "",
+   "checked": "2026-12-04"
   },
   "en:Ziggurat of Ur": {
    "be": "Зікурат ва Уры",
