@@ -152,6 +152,13 @@ def no_build(tpl: str, p: dict) -> str:
     return "\n".join(x for x in tpl.split("\n") if "{buildid}" not in x)
 
 
+def no_replaces(tpl: str, p: dict) -> str:
+    """Асобная мова (без replaces) нічога не замяняе — абзац «замест мовы …» выкідаецца."""
+    if p["release"].get("replaces"):
+        return tpl
+    return "\n\n".join(x for x in tpl.split("\n\n") if "{replaces}" not in x)
+
+
 def release_payload(loc: Loc, engine) -> dict:
     """Payload гульні + апісанне рэліза для меню ўсталёўшчыка."""
     rel = loc.section("release")
@@ -175,7 +182,8 @@ def readme(loc: Loc, p: dict, exe_name: str) -> str:
         with open(loc.path(rel["readme"]), encoding="utf-8") as f:
             tpl = f.read()
     n = sum(len(v) for v in p["strings"].values())
-    return no_build(tpl, p).format(**{**p["release"], "date": catalog.show_date(p["release"]["date"])},
+    return no_replaces(no_build(tpl, p), p).format(
+                      **{**p["release"], "date": catalog.show_date(p["release"]["date"])},
                       game=p["game"], game_exe=p["release"]["exe"], exe_name=exe_name,
                       menu=menu(rel), contents=rel["contents"].format(strings=n), how=rel["how"],
                       buildid=p.get("steam_buildid"))
