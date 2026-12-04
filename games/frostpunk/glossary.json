@@ -452,6 +452,50 @@
    "bel": "Даследчы пост",
    "gender": "м",
    "note": "не «аванпост»"
+  },
+  "Edict": {
+   "bel": "указ",
+   "gender": "м",
+   "note": "«Указ аб аварыйнай змене»; закон, уведзены Новым Лонданам — «Новы Лондан уводзіць закон «X»»"
+  },
+  "Punitive expedition": {
+   "bel": "карная экспедыцыя",
+   "gender": "ж"
+  },
+  "Emergency Aid": {
+   "bel": "Тэрміновая дапамога",
+   "gender": "ж",
+   "note": "паляпшэнне паселішча, у сказе — у «ёлачках»"
+  },
+  "Ex-cons": {
+   "bel": "былыя катаржнікі",
+   "gender": "мн",
+   "note": "не «зняволеныя» (клас)"
+  },
+  "Highborn": {
+   "bel": "знаць",
+   "gender": "ж",
+   "note": "Refugees"
+  },
+  "Prospectors": {
+   "bel": "старацелі",
+   "gender": "мн"
+  },
+  "Quartermaster": {
+   "bel": "інтэндант",
+   "gender": "м"
+  },
+  "Stowaways": {
+   "bel": "безбілетнікі",
+   "gender": "мн"
+  },
+  "Thugs": {
+   "bel": "галаварэзы",
+   "gender": "мн"
+  },
+  "Registry": {
+   "bel": "рэестр",
+   "gender": "м"
   }
  },
  "_temperature": "Узроўні цяпла ў будынках і на вуліцы",
@@ -658,6 +702,14 @@
    "bel": "Джэрэмі Бентам",
    "gender": "м",
    "note": "be-wiki"
+  },
+  "Winston Sheffield": {
+   "bel": "Уінстан Шэфілд",
+   "gender": "м"
+  },
+  "Her Majesty's Prospector Corps": {
+   "bel": "Корпус старацеляў Яе Вялікасці",
+   "gender": "м"
   }
  },
  "resources": {
@@ -1723,6 +1775,22 @@
    "bel": "Каралеўскае метэаралагічнае таварыства",
    "gender": "н",
    "note": "Вікіданыя"
+  },
+  "The Last City on Earth": {
+   "bel": "Апошні горад на Зямлі",
+   "gender": "м"
+  },
+  "Freshwater Springs": {
+   "bel": "Прэсныя крыніцы",
+   "gender": "мн"
+  },
+  "The Last Camp": {
+   "bel": "Апошні лагер",
+   "gender": "м"
+  },
+  "Safe Route Camp": {
+   "bel": "лагер на бяспечным шляху",
+   "gender": "м"
   }
  },
  "scenarios": {

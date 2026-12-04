@@ -967,6 +967,15 @@
    "note": "",
    "checked": "2026-12-04"
   },
+  "en:Royal Engineers": {
+   "be": null,
+   "ru": "Корпус королевских инженеров",
+   "desc": "Military Engineers of the British Army",
+   "qid": "Q3098650",
+   "type": "branch of service, military unit",
+   "note": "",
+   "checked": "2026-12-04"
+  },
   "en:Royal Italian Army": {
    "be": null,
    "ru": "Королевская итальянская армия",
@@ -1054,6 +1063,15 @@
    "type": "big city, direct-administered municipality, Economic and Technological Development Zone",
    "note": "",
    "checked": "2026-11-11"
+  },
+  "en:Sheffield": {
+   "be": "Шэфілд",
+   "ru": "Шеффилд",
+   "desc": "City in South Yorkshire, England",
+   "qid": "Q42448",
+   "type": "big city, city, unparished area",
+   "note": "",
+   "checked": "2026-12-04"
   },
   "en:Sistine Chapel": {
    "be": "Сіксцінская капэла",
