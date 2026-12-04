@@ -27,7 +27,7 @@ import sys
 import traceback
 import zlib
 
-from PySide6.QtCore import QEvent, QObject, Qt, QThread, QTimer, QUrl, Signal
+from PySide6.QtCore import QEvent, QObject, Qt, QThread, QTimer, QUrl, Signal, Slot
 from PySide6.QtGui import QDesktopServices, QFont, QFontMetrics, QIcon, QPixmap
 from PySide6.QtWidgets import (QApplication, QButtonGroup, QFileDialog, QFrame, QGridLayout, QHBoxLayout,
                                QLabel, QLineEdit, QMainWindow, QMessageBox, QPlainTextEdit, QProgressBar,
@@ -201,6 +201,28 @@ class Job(QObject):
             self.failed.emit(str(e), False)
         except Exception:
             self.failed.emit(traceback.format_exc(), False)
+
+
+class Call(QObject):
+    """Выклік fn у галоўным патоку. Сігнал Job, злучаны з простай функцыяй, выконвае яе ў
+    патоку Job (злучэнне без атрымальніка — прамое), а віджэты і дыялогі з чужога патоку
+    падаюць (access violation). Слот гэтага аб'екта — у галоўным патоку: выклік ставіцца ў чаргу."""
+
+    def __init__(self, fn, parent: QObject):
+        super().__init__(parent)
+        self.fn = fn
+
+    @Slot()
+    def zero(self):
+        self.fn()
+
+    @Slot(object)
+    def one(self, a):
+        self.fn(a)
+
+    @Slot(str, bool)
+    def two(self, a, b):
+        self.fn(a, b)
 
 
 class Tile(QFrame):
@@ -637,13 +659,21 @@ class Window(QMainWindow):
         job.moveToThread(thread)
         thread.started.connect(job.run)
         job.log.connect(self.log)
-        job.done.connect(on_done)
-        job.failed.connect(on_failed or self.show_error)
+        done, failed = Call(on_done, self), Call(on_failed or self.show_error, self)
+        job.done.connect(done.one)                     # у галоўным патоку — гл. Call
+        job.failed.connect(failed.two)
         for sig in (job.done, job.failed):
             sig.connect(thread.quit)
         pair = (thread, job)
         self.threads.append(pair)
-        thread.finished.connect(lambda: pair in self.threads and self.threads.remove(pair))
+
+        def finished():
+            if pair in self.threads:
+                self.threads.remove(pair)
+            for c in (done, failed, end):
+                c.deleteLater()
+        end = Call(finished, self)
+        thread.finished.connect(end.zero)
         thread.start()
 
     def log(self, text: str):

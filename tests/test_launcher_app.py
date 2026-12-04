@@ -66,6 +66,17 @@ class AppTest(Fixture):
         w = w or self.w
         return wait(lambda: not w.busy)
 
+    def test_callbacks_on_main_thread(self):
+        """Вынік фонавай справы — у галоўным патоку: з патоку Job дыялог (перанос лаўнчара)
+        вісеў з белым акном і падаў з access violation."""
+        from PySide6.QtCore import QThread
+        main, seen = QThread.currentThread(), []
+        self.w.start(lambda log: "ok", lambda r: seen.append(("done", QThread.currentThread() == main)))
+        self.w.start(lambda log: (_ for _ in ()).throw(SystemExit("не")),
+                     lambda r: None, lambda t, b: seen.append(("failed", QThread.currentThread() == main)))
+        self.assertTrue(wait(lambda: len(seen) == 2 and not self.w.threads))
+        self.assertEqual(sorted(seen), [("done", True), ("failed", True)])
+
     def test_install_and_remove(self):
         w, p = self.w, self.w.panel
         self.assertEqual(w.selected, "demo")                        # адзіная гульня выбрана адразу
