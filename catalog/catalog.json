@@ -1,14 +1,14 @@
 {
  "schema": 1,
  "launcher": {
-  "version": "0.5",
+  "version": "0.5.1",
   "date": "2026-12-04",
-  "changes": "аўтаабнаўленне лаўнчара і перакладаў, пераезд у сталае месца з ярлыкамі",
-  "page": "https://github.com/stopthatnoise/belloc/releases/tag/launcher-v0.5",
+  "changes": "выпраўлена завісанне пасля «Перанесці»; лаўнчар пазнае Expedition 33",
+  "page": "https://github.com/stopthatnoise/belloc/releases/tag/launcher-v0.5.1",
   "package": {
-   "url": "https://github.com/stopthatnoise/belloc/releases/download/launcher-v0.5/belloc-launcher_0.5.zip",
-   "sha256": "57e93026452dac8255aba209a673ace7044714c801f0c6f87507668bbeb0043c",
-   "size": 108429400
+   "url": "https://github.com/stopthatnoise/belloc/releases/download/launcher-v0.5.1/belloc-launcher_0.5.1.zip",
+   "sha256": "bd632167741e30947af8bc062b94b5e39dfb289260b01ff8aa67414549feb4b9",
+   "size": 108434911
   }
  },
  "games": {
