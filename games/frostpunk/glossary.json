@@ -1,5 +1,5 @@
 {
- "_about": "Гласарый Frostpunk. bel — наш варыянт; ru і pl — афіцыйныя руская і польская (падказкі; польская — мова распрацоўшчыка); gender: м/ж/н/мн — для ўзгаднення. Рашэнні 2026-12-04 (чарнавік да вычыткі першай хвалі): назвы будынкаў, законаў і рэсурсаў перакладаюцца па-беларуску, а не калькуюцца з рускай; рэальныя назвы (Лондан, Манчэстэр) — па беларускай Вікіпедыі; вымышленыя гарады з англійскіх слоў — перакладаюцца, калі гэта горад-сімвал (Новы Лондан, Горад Тэслы), транслітаруюцца, калі гэта імя (Вінтэрхоўм). Назвы тэхналогій і большасці месцаў на карце — у пачках першай хвалі (work/*.terms.md), потым сюды.",
+ "_about": "Гласарый Frostpunk. bel — наш варыянт; ru і pl — афіцыйныя руская і польская (падказкі; польская — мова распрацоўшчыка); gender: м/ж/н/мн — для ўзгаднення. Рашэнні 2026-12-04 (чарнавік да вычыткі першай хвалі): назвы будынкаў, законаў і рэсурсаў перакладаюцца па-беларуску, а не калькуюцца з рускай; рэальныя назвы (Лондан, Манчэстэр) — па беларускай Вікіпедыі; вымышленыя гарады з англійскіх слоў — перакладаюцца, калі гэта горад-сімвал (Новы Лондан, Горад Тэслы), транслітаруюцца, калі гэта імя (Вінтэрхоўм). Тэрміны першай хвалі перанесены сюды 2026-12-04 (ru/pl у іх — пустыя); схемы назваў тэхналогій — у STYLE.md.",
  "terms": {
   "Captain": {
    "bel": "капітан",
@@ -201,6 +201,111 @@
    "ru": "сэр",
    "pl": "kapitanie",
    "note": "зварот да Капітана ў рашэннях і паведамленнях (≈500 радкоў); з малой літары ўнутры сказа"
+  },
+  "Overlay": {
+   "bel": "слой",
+   "gender": "м",
+   "note": "слой тэмпературы / неспакою; не «карта»"
+  },
+  "Generator stress": {
+   "bel": "нагрузка на Генератар",
+   "gender": "ж",
+   "note": "не «ціск»: pressure = ціск"
+  },
+  "Malfunction": {
+   "bel": "няспраўнасць",
+   "gender": "ж"
+  },
+  "White Frost": {
+   "bel": "Белы Мароз",
+   "gender": "м",
+   "note": "уласная назва з'явы"
+  },
+  "Blizzard": {
+   "bel": "завея",
+   "gender": "ж",
+   "note": "Storm = бура — іншая з'ява"
+  },
+  "Toxic gases": {
+   "bel": "атрутныя газы",
+   "gender": "мн"
+  },
+  "Relics": {
+   "bel": "рэліквіі",
+   "gender": "мн"
+  },
+  "Provisions": {
+   "bel": "харчы",
+   "gender": "мн"
+  },
+  "Overtime": {
+   "bel": "звышурочна",
+   "note": "кнопка"
+  },
+  "Emergency Laws": {
+   "bel": "Надзвычайныя законы",
+   "gender": "мн"
+  },
+  "Devotion": {
+   "bel": "адданасць",
+   "gender": "ж"
+  },
+  "Obedience": {
+   "bel": "паслухмянасць",
+   "gender": "ж"
+  },
+  "Martial Law": {
+   "bel": "ваеннае становішча",
+   "gender": "н"
+  },
+  "Allegiance": {
+   "bel": "вернасць",
+   "gender": "ж"
+  },
+  "Favour": {
+   "bel": "прыхільнасць",
+   "gender": "ж"
+  },
+  "Strike risk": {
+   "bel": "рызыка забастоўкі",
+   "gender": "ж"
+  },
+  "Safety": {
+   "bel": "бяспека",
+   "gender": "ж",
+   "note": "Builders"
+  },
+  "Custom Scenario": {
+   "bel": "Свой сцэнарый",
+   "gender": "м"
+  },
+  "Landing Site": {
+   "bel": "месца высадкі",
+   "gender": "н"
+  },
+  "Construction Team": {
+   "bel": "будаўнічая брыгада",
+   "gender": "ж",
+   "note": "патч 1.6"
+  },
+  "Safe Route": {
+   "bel": "бяспечны шлях",
+   "gender": "м",
+   "note": "патч 1.6"
+  },
+  "Outpost team": {
+   "bel": "каманда аванпоста",
+   "gender": "ж",
+   "note": "мн. каманды аванпостаў"
+  },
+  "IEC": {
+   "bel": "Кампанія",
+   "gender": "ж",
+   "note": "Imperial Exploration Company; абрэвіятуры не ўводзім"
+  },
+  "Tier": {
+   "bel": "узровень",
+   "gender": "м"
   }
  },
  "_temperature": "Узроўні цяпла ў будынках і на вуліцы",
@@ -343,6 +448,38 @@
    "gender": "м",
    "ru": "бригадир",
    "pl": "brygadzista"
+  },
+  "Wardens": {
+   "bel": "вартавыя",
+   "gender": "мн",
+   "note": "як Guards"
+  },
+  "Prisoners": {
+   "bel": "вязні",
+   "gender": "мн",
+   "note": "у турме; Convicts = зняволеныя"
+  },
+  "Troublemakers": {
+   "bel": "падбухторшчыкі",
+   "gender": "мн"
+  },
+  "Wrongdoers": {
+   "bel": "парушальнікі",
+   "gender": "мн"
+  },
+  "Company Guard": {
+   "bel": "вартавыя кампаніі",
+   "gender": "мн",
+   "note": "Builders"
+  },
+  "Desmond": {
+   "bel": "Дэзманд",
+   "gender": "ж",
+   "note": "уцекачка, маці Клэр"
+  },
+  "Claire": {
+   "bel": "Клэр",
+   "gender": "ж"
   }
  },
  "resources": {
@@ -417,6 +554,30 @@
    "bel": "радовішча жалезнай руды",
    "ru": "залежи железной руды",
    "pl": "złoże rudy żelaza"
+  },
+  "Steam Exchangers": {
+   "bel": "паравыя цеплаабменнікі",
+   "gender": "мн",
+   "note": "Builders"
+  },
+  "Steel Composites": {
+   "bel": "сталёвыя кампазіты",
+   "gender": "мн",
+   "note": "Builders"
+  },
+  "Structural Profiles": {
+   "bel": "канструкцыйныя профілі",
+   "gender": "мн",
+   "note": "Builders"
+  },
+  "Steam Pumps": {
+   "bel": "паравыя помпы",
+   "gender": "мн"
+  },
+  "Materials": {
+   "bel": "матэрыялы",
+   "gender": "мн",
+   "note": "стары рэсурс маяка, TLA"
   }
  },
  "buildings": {
@@ -823,6 +984,106 @@
    "gender": "ж",
    "ru": "Пристань",
    "pl": "Port"
+  },
+  "Brazier": {
+   "bel": "жароўня",
+   "gender": "ж",
+   "note": "не «печ»: Charcoal Kiln = вугальная печ"
+  },
+  "Ventilation Plant": {
+   "bel": "вентыляцыйная ўстаноўка",
+   "gender": "ж"
+  },
+  "Trading Depot": {
+   "bel": "гандлёвая база",
+   "gender": "ж",
+   "note": "як Outpost Depot"
+  },
+  "Transport Depot": {
+   "bel": "транспартнае дэпо",
+   "gender": "н"
+  },
+  "Telegraph Station": {
+   "bel": "тэлеграфная станцыя",
+   "gender": "ж"
+  },
+  "Overseers' Station": {
+   "bel": "пост наглядчыкаў",
+   "gender": "м",
+   "note": "Builders"
+  },
+  "Generator Construction Site": {
+   "bel": "будоўля Генератара",
+   "gender": "ж",
+   "note": "Builders"
+  },
+  "Machine Shop": {
+   "bel": "Механічны цэх",
+   "gender": "м",
+   "note": "Builders"
+  },
+  "Foundry": {
+   "bel": "Ліцейня",
+   "gender": "ж",
+   "note": "Builders"
+  },
+  "Profiles Manufacture": {
+   "bel": "Цэх профіляў",
+   "gender": "м",
+   "note": "Builders"
+  },
+  "Fishing Harbour": {
+   "bel": "Рыбацкая гавань",
+   "gender": "ж",
+   "note": "Docks = Прыстань"
+  },
+  "Reloading Station": {
+   "bel": "Перагрузачная станцыя",
+   "gender": "ж"
+  },
+  "Riser System": {
+   "bel": "Сістэма стаякоў",
+   "gender": "ж",
+   "note": "Генератар Builders"
+  },
+  "Heat Vents": {
+   "bel": "Цеплаадводы",
+   "gender": "мн",
+   "note": "Генератар Builders"
+  },
+  "Overdrive System": {
+   "bel": "Сістэма фарсажу",
+   "gender": "ж"
+  },
+  "Protective Structure": {
+   "bel": "Ахоўная канструкцыя",
+   "gender": "ж"
+  },
+  "Wooden Supports": {
+   "bel": "Драўляныя падпоры",
+   "gender": "мн",
+   "note": "Reconquest"
+  },
+  "Field Kitchen": {
+   "bel": "Палявая кухня",
+   "gender": "ж"
+  },
+  "Broken Elevator": {
+   "bel": "Зламаны пад'ёмнік",
+   "gender": "м"
+  },
+  "Dry Ice Spikes": {
+   "bel": "Ледзяшы з сухога лёду",
+   "gender": "мн"
+  },
+  "Abandoned Settlement": {
+   "bel": "Пакінутае паселішча",
+   "gender": "н"
+  },
+  "Shipwreck Camp": {
+   "bel": "лагер каля разбітага карабля",
+   "gender": "м",
+   "note": "апісальна"
   }
  },
  "_laws": "Законы Кнігі законаў; тыя, што супадаюць з назвай будынка, — у buildings",
@@ -1187,6 +1448,113 @@
    "bel": "Спакой",
    "ru": "Спокойствие",
    "pl": "Spokój"
+  }
+ },
+ "technologies": {
+  "Supercharge": {
+   "bel": "Узмацненне",
+   "gender": "н",
+   "note": "не «наддув»"
+  },
+  "Emergency Repair": {
+   "bel": "Аварыйны рамонт",
+   "gender": "м"
+  },
+  "Difference Engine": {
+   "bel": "Рознасная машына",
+   "gender": "ж"
+  },
+  "Drafting Machines": {
+   "bel": "Кульманы",
+   "gender": "мн"
+  },
+  "Mechanical Calculators": {
+   "bel": "Арыфмометры",
+   "gender": "мн"
+  },
+  "Generator Safety Bypass": {
+   "bel": "Перапускны клапан Генератара",
+   "gender": "м"
+  },
+  "Overdrive Couplings": {
+   "bel": "Муфты фарсажу",
+   "gender": "мн"
+  },
+  "Engineer Automatons": {
+   "bel": "Аўтаматоны-інжынеры",
+   "gender": "мн",
+   "note": "як Аўтаматоны-разведчыкі"
+  },
+  "Medical Automatons": {
+   "bel": "Аўтаматоны-медыкі",
+   "gender": "мн"
+  }
+ },
+ "abilities": {
+  "Sermon": {
+   "bel": "Казань",
+   "gender": "ж"
+  },
+  "Ceremonial Service": {
+   "bel": "Урачыстая служба",
+   "gender": "ж"
+  },
+  "Evening Service": {
+   "bel": "Вячэрняя служба",
+   "gender": "ж"
+  },
+  "Nighttime Procession": {
+   "bel": "Начная працэсія",
+   "gender": "ж"
+  },
+  "Public Execution": {
+   "bel": "Публічнае пакаранне",
+   "gender": "н"
+  },
+  "Propaganda Bulletin": {
+   "bel": "Прапагандысцкі бюлетэнь",
+   "gender": "м"
+  },
+  "Roundup": {
+   "bel": "Аблава",
+   "gender": "ж"
+  },
+  "Captain's Words": {
+   "bel": "Слова Капітана",
+   "gender": "н"
+  },
+  "Rushed Construction": {
+   "bel": "Паскоранае будаўніцтва",
+   "gender": "н"
+  },
+  "Overheating": {
+   "bel": "Перагрэў",
+   "gender": "м"
+  },
+  "Overseers' inspection": {
+   "bel": "Інспекцыя наглядчыкаў",
+   "gender": "ж"
+  },
+  "Forced Labour": {
+   "bel": "Прымусовая праца",
+   "gender": "ж"
+  },
+  "Motivational speech": {
+   "bel": "Натхняльная прамова",
+   "gender": "ж",
+   "note": "не «матывацыйная»"
+  },
+  "Food for Workers": {
+   "bel": "Ежа для рабочых",
+   "gender": "ж"
+  },
+  "Extra rations": {
+   "bel": "Дадатковыя пайкі",
+   "gender": "мн"
+  },
+  "Supply Request": {
+   "bel": "Запыт на пастаўкі",
+   "gender": "м"
   }
  }
 }
