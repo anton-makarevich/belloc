@@ -170,7 +170,8 @@ def item_state(item: dict) -> tuple[str, str]:
     if row["state"] == "installed":
         if games.update_available(row):
             return "update", f"Абнаўленне {row['entry']['version']}"
-        return "installed", f"Усталявана · {games.installed_version(row)}"
+        v = games.installed_version(row)      # None — паставіў `belloc patch` (без нумара версіі)
+        return "installed", f"Усталявана · {v}" if v else "Усталявана"
     if row["state"] == "unknown":
         return "installed", "Усталявана"
     if row["state"] == "wiped":
