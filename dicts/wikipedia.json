@@ -1302,6 +1302,15 @@
    "note": "",
    "checked": "2026-11-11"
   },
+  "en:Whitechapel": {
+   "be": null,
+   "ru": "Уайтчепел",
+   "desc": "Area in London, England",
+   "qid": "Q124539",
+   "type": "area of London, town",
+   "note": "",
+   "checked": "2026-12-04"
+  },
   "en:Workhouse": {
    "be": null,
    "ru": "Работный дом",

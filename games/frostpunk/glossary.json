@@ -496,6 +496,24 @@
   "Registry": {
    "bel": "рэестр",
    "gender": "м"
+  },
+  "Enemy of the Faith": {
+   "bel": "вораг Веры",
+   "gender": "м",
+   "note": "Вера — з вялікай, як шлях; Enemies of the people (Тэрор) — ворагі народа"
+  },
+  "Department of Truth": {
+   "bel": "Дэпартамент праўды",
+   "gender": "м"
+  },
+  "Poorhouse": {
+   "bel": "багадзельня",
+   "gender": "ж",
+   "note": "workhouse = працоўны дом"
+  },
+  "Press gangs": {
+   "bel": "гвалтоўная вярбоўка",
+   "gender": "ж"
   }
  },
  "_temperature": "Узроўні цяпла ў будынках і на вуліцы",
@@ -710,6 +728,10 @@
   "Her Majesty's Prospector Corps": {
    "bel": "Корпус старацеляў Яе Вялікасці",
    "gender": "м"
+  },
+  "Teeth Gang": {
+   "bel": "Зубастая банда",
+   "gender": "ж"
   }
  },
  "resources": {
@@ -1791,6 +1813,11 @@
   "Safe Route Camp": {
    "bel": "лагер на бяспечным шляху",
    "gender": "м"
+  },
+  "Whitechapel": {
+   "bel": "Уайтчэпел",
+   "gender": "м",
+   "note": "be-артыкула няма"
   }
  },
  "scenarios": {
