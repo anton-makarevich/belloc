@@ -14,12 +14,14 @@
 | `telltale` | The Wolf Among Us | `.landb` у `.ttarch2` → наборы-перавызначэнні BelLoc побач з архівамі гульні; бітмапавыя шрыфты, Lua, надпісы на тэкстурах |
 | `csv-folder` | Esoteric Ebb | гульня сама чытае папку мовы з CSV па ID — пішам сваю папку |
 | `battletech-csv` | BATTLETECH | плоская табліца `strings_<культура>.csv` (2 слупкі, `U+001F`, `\n`): наш тэкст — у калонку рускай мовы; крыніца па радку EN → DE; субтытры — `subtitles.csv` (`file, idx, bel, note`) у рэпазіторыі, `<відэа>-Russian.srt` з `.orig`/`.bel` пры apply; TMP 1.x шрыфты і `RussianFontLocTable` — `battletech_csv/fonts.py` |
+| `liquid` | Frostpunk | архівы `.idx`/`.dat` (11 bit, Liquid Engine): асобная мова на месцы схаванай (табліца ў `localizations`, спіс моў і правілы шрыфтоў у `project.configbin`, гліфы `І Ў` у `.binfont`); новыя сціснутыя файлы дапісваюцца ў канец `.dat` (без `.orig`, restore абразае), у `.idx` мяняюцца іх запісы; ключ у CSV — хэш (у ключах гульні ёсць тэкст) |
 | `paradox` | (Crusader Kings III — праверана, перакладу няма) | `localization/replace/…` — толькі нашы `.yml` |
 
 Файлы гульні, якія мы перапісваем, захоўваюцца побач як `<файл>.orig`, а `<файл>.bel` —
 SHA-256 таго, што мы запісалі (`core/belloc/install/target.py`). Калі Steam абнавіў
 гульню або праверыў цэласнасць, `.bel` не супадае — за аснову бярэцца свежы файл, а
-не стары `.orig`. Рухавікі-моды (`telltale`, `glacier`, `unreal-locres`, `paradox`,
+не стары `.orig`. Архівы на сотні МБ, у якія мы толькі дапісваем, — без `.orig`:
+`AppendTarget` памятае ў `.bel` памер арыгінала і абразае файл. Рухавікі-моды (`telltale`, `glacier`, `unreal-locres`, `paradox`,
 `csv-folder`) файлы гульні не мяняюць — толькі дадаюць свае.
 
 ## Новы рухавік

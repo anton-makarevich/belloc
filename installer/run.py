@@ -83,7 +83,7 @@ def main(argv=None, payload_path: str | None = None, catalog_src: str = catalog.
     remind(payload, catalog_src)
 
     game, buildid = (args.game, None) if args.game else steam.find_game(payload["steam_appid"])
-    while not game or not os.path.isdir(os.path.join(game, engine.check_path(payload))):
+    while not game or not os.path.exists(os.path.join(game, engine.check_path(payload))):
         if auto:
             raise SystemExit("Гульня не знойдзена. Пакажыце каталог: --game \"…\"")
         game = input(f"Не знайшоў {payload['game']} у Steam. Устаўце шлях да каталога гульні\n"

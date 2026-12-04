@@ -64,7 +64,7 @@ def fits(e: dict, folder: str) -> bool:
     (check_path), і exe гульні."""
     if not catalog.supported(e):
         return False
-    if not os.path.isdir(os.path.join(folder, engines.get(e["engine"]).check_path(e["probe"]))):
+    if not os.path.exists(os.path.join(folder, engines.get(e["engine"]).check_path(e["probe"]))):
         return False
     return not e.get("exe") or has_exe(folder, e["exe"])
 

@@ -13,6 +13,7 @@ ENGINES = {
     "telltale": "telltale",
     "idtech": "idtech",
     "battletech-csv": "battletech_csv",
+    "liquid": "liquid",
 }
 
 
