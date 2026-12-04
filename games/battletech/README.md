@@ -17,7 +17,7 @@
 
 Апошняя версія перакладу — **[0.9](https://github.com/stopthatnoise/belloc/releases/tag/battletech-v0.9)**, што змянілася — [CHANGELOG.md](CHANGELOG.md).
 
-- **[Лаўнчар belloc](https://github.com/stopthatnoise/belloc/releases/latest)** (з 0.4) — сам знойдзе гульню,
+- **[Лаўнчар belloc](https://github.com/stopthatnoise/belloc/releases/latest)** (з 0.5.1) — сам знойдзе гульню,
   паставіць пераклад і будзе яго абнаўляць.
 - Або ўсталёўшчык толькі для гэтай гульні: з рэліза спампуйце `BattleTech_BE_0.9.zip`,
   запусціце exe і выберыце «Усталяваць».
