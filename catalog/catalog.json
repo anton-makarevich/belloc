@@ -21891,6 +21891,50 @@
     }
    }
   },
+  "expedition-33": {
+   "name": "Clair Obscur: Expedition 33",
+   "stores": {
+    "steam": 1903340
+   },
+   "engine": "unreal-locres",
+   "payload_schema": 1,
+   "version": "0.9",
+   "date": "2026-12-04",
+   "changes": "Першы выпуск: увесь тэкст гульні — 14 066 радкоў. Агучка застаецца англійскай.",
+   "contents": "Перакладзены ўвесь тэкст гульні: дыялогі, кат-сцэны, дзённікі, навыкі, прадметы, інтэрфейс (усяго радкоў: 14066). Агучка застаецца англійскай.",
+   "steam_buildid": "23765773",
+   "exe": "Expedition33_Steam.exe",
+   "language_name": "Русский",
+   "replaces": "Русский",
+   "credits": "Нейрапераклад: мадэль Claude (Anthropic). Кіраўнік праекта: Віталь Аляхновіч.",
+   "page": "https://github.com/stopthatnoise/belloc/releases/tag/expedition-33-v0.9",
+   "package": {
+    "url": "https://github.com/stopthatnoise/belloc/releases/download/expedition-33-v0.9/expedition-33-0.9.zip",
+    "sha256": "851dabd070fdcd0bafa17b5145ab51e5fc49f0ad4e9f7303c7008af5f1504d15",
+    "size": 340063
+   },
+   "probe": {
+    "schema": 1,
+    "engine": "unreal-locres",
+    "game_id": "expedition-33",
+    "game": "Clair Obscur: Expedition 33",
+    "steam_appid": 1903340,
+    "steam_buildid": "23765773",
+    "version": "0.9",
+    "unreal": {
+     "pak": "Sandfall/Content/Paks/pakchunk0-Windows.pak",
+     "locres": "Sandfall/Content/Localization/Game/{lang}/Game.locres",
+     "langs": {
+      "en": "en-US",
+      "ru": "ru",
+      "uk": "uk"
+     },
+     "target": "ru",
+     "mod": "Sandfall/Content/Paks/~mods/Belarusian_P.pak"
+    },
+    "source_lang": "en"
+   }
+  },
   "indiana-jones-great-circle": {
    "name": "Indiana Jones and the Great Circle",
    "stores": {
