@@ -1,14 +1,14 @@
 {
  "schema": 1,
  "launcher": {
-  "version": "0.5.1",
+  "version": "0.5.2",
   "date": "2026-12-04",
-  "changes": "выпраўлена завісанне пасля «Перанесці»; лаўнчар пазнае Expedition 33",
-  "page": "https://github.com/stopthatnoise/belloc/releases/tag/launcher-v0.5.1",
+  "changes": "лаўнчар пазнае Frostpunk",
+  "page": "https://github.com/stopthatnoise/belloc/releases/tag/launcher-v0.5.2",
   "package": {
-   "url": "https://github.com/stopthatnoise/belloc/releases/download/launcher-v0.5.1/belloc-launcher_0.5.1.zip",
-   "sha256": "bd632167741e30947af8bc062b94b5e39dfb289260b01ff8aa67414549feb4b9",
-   "size": 108434911
+   "url": "https://github.com/stopthatnoise/belloc/releases/download/launcher-v0.5.2/belloc-launcher_0.5.2.zip",
+   "sha256": "728647f2a43ebe34de0a3cd180f81323c6ea22e303cacc4e5e737384fa8709be",
+   "size": 108480926
   }
  },
  "games": {

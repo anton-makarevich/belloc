@@ -15,8 +15,10 @@
 
 Апошняя версія перакладу — **[0.9](https://github.com/stopthatnoise/belloc/releases/tag/frostpunk-v0.9)**, што змянілася — [CHANGELOG.md](CHANGELOG.md).
 
-- Усталёўшчык: з рэліза спампуйце `Frostpunk_BE_0.9.zip`, запусціце exe і выберыце
-  «Усталяваць». Лаўнчар belloc пазнае Frostpunk з наступнай версіі.
+- **[Лаўнчар belloc](https://github.com/stopthatnoise/belloc/releases/latest)** (з 0.5.2) — сам знойдзе гульню,
+  паставіць пераклад і будзе яго абнаўляць.
+- Або ўсталёўшчык толькі для гэтай гульні: з рэліза спампуйце `Frostpunk_BE_0.9.zip`,
+  запусціце exe і выберыце «Усталяваць».
 
 Беларуская — асобная мова: у наладах гульні (Settings → General → Language) выберыце
 «Беларуская». Руская і астатнія мовы застаюцца.
