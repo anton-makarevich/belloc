@@ -74,13 +74,14 @@ def other_langs(game_dir: str, pack: str, skip: int) -> dict[int, list[tuple[byt
 
 
 def read_file(game_dir: str, pack: str, fid: int) -> bytes:
-    """Файл з арыгінала архіва (.idx.orig, калі ў гульні ўжо наш)."""
+    """Файл з арыгінала архіва (.idx.orig і .dat.parts, калі ў гульні ўжо наш)."""
     idx, dat = files(game_dir, pack)
-    return archive.read_file(idx.source(), dat.source(), fid)
-
-
-def has_file(game_dir: str, pack: str, fid: int) -> bool:
-    return archive.has(files(game_dir, pack)[0].source(), fid)
+    with open(idx.source(), "rb") as f:
+        e = archive.find(archive.read_index(f.read()), fid)
+    data = archive.unpack(dat.original(e.offset, e.packed), e.flag)
+    if len(data) != e.size:
+        raise SystemExit(f"файл {fid:08x}: распакавана {len(data)} байт, чакалася {e.size}")
+    return data
 
 
 def read_lang(game_dir: str, pack: str, lang: str) -> list[tuple[bytes, str]]:

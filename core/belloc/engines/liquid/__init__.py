@@ -3,21 +3,27 @@
 Секцыя "liquid" у game.json:
 
   pack       "localizations"              — архіў табліц моў <pack>.idx + <pack>.dat у корані гульні
-  common     "common"                     — архіў з project.configbin і шрыфтамі
+  common     "common"                     — архіў з project.configbin і шрыфтамі (.binfont)
   langs      {"en": "english", …}         — імя табліцы кожнай мовы (<імя>.lang у pack):
                                             source_lang і падказкі (hint_lang, extra_hints)
   slot       {"lang": "Portuguese",       — схаваная мова гульні, якую займае беларуская
               "native": "Беларуская",       (унутранае імя ў project.configbin; табліца
               "name_key": "UI/…/Portuguese",  <lang>.lang), назва ў меню і ключ гэтай назвы
               "fonts_like": "Russian"}      (ва ЎСІХ табліцах), мова-ўзор для правілаў шрыфтоў
-  fonts      ["fonts/x.ttf.binfont", …]   — шрыфты ў common, у якія дадаюцца гліфы І і Ў
+  letters    {"і": "i", "ў": "ŭ", …}      — замена літар нашага тэксту ў табліцы гульні:
+                                            літар, якіх няма ў шрыфтах (І, Ў), — на падобныя
+  fonts      ["fonts/_system.ttf.binfont", …] — шрыфты, у якіх малююцца glyphs
+  glyphs     {"ŭ": "уй", "Ŭ": "УЙ"}       — на месца літары-ключа: аснова + дужка ад другой
+                                            (binfont.py); так ŭ выглядае як ў
+  spare      "þÞŴŵ…"                      — літары, якіх няма ні ў адной мове гульні: іх месца
+                                            ў атласе (і запіс, калі няма самой ŭ) можна заняць
   skip       "^\\[NOT USED"             — рэгулярка па тэксце арыгінала: такія радкі
                                             (службовыя, нябачныя) у табліцы не трапляюць
   skip_keys  "^TEST_"                     — тое ж па ключы гульні
 
 Фарматы: archive.py (.idx/.dat, id файла — MurmurHash2 імені, gzip без канца),
 langpack.py (табліца мовы: ключ-байты, тэкст UTF-16LE), projectcfg.py (спіс моў і
-правілы шрыфтоў), binfont.py (атлас шрыфта і табліца гліфаў). Адна табліца на мову,
+правілы шрыфтоў), binfont.py (шрыфт: MSDF-атлас і табліца гліфаў). Адна табліца на мову,
 ~23 тыс. радкоў.
 
 Ключы гульні — шляхі (`UI/Menu/…`, `Generated/DilemmasConfig/Dilemmas/<дылема>/
@@ -32,10 +38,13 @@ context.json (`ctx:`): па ім маршрутызуюцца пачкі. Таб
 
 apply (apply.py): табліца slot ← усе ключы арыгінала з нашым тэкстам (дзе яго няма —
 арыгінал), назва мовы — ва ўсіх табліцах; project.configbin — slot у спіс моў і правілы
-шрыфтоў fonts_like; шрыфты fonts — гліфы І і Ў. Новыя сціснутыя файлы дапісваюцца ў
-канец .dat, у .idx мяняюцца іх запісы: .idx — з .orig і .bel (Target), .dat — без
-копіі, у .bel памер арыгінала (AppendTarget, install/target.py). З out — усе чатыры
-файлы ў папку, гульня не чапаецца. Чаму не свае пакеты моў (custom_localizations) —
+шрыфтоў fonts_like; літары — па letters; у шрыфтах fonts — glyphs. Новыя сціснутыя
+файлы дапісваюцца ў канец .dat, у .idx мяняюцца іх запісы: .idx — з .orig і .bel
+(Target), .dat — без копіі, у .bel памер арыгінала (AppendTarget, install/target.py).
+Шрыфты так нельга (перанесены або з іншай колькасцю гліфаў — гульня вісне): яны
+пішуцца на сваё месца ў .dat, таго ж сціснутага памеру (archive.refit), а іх
+арыгінальныя байты — у .dat.parts. З out — усе чатыры файлы ў папку, гульня не
+чапаецца. Чаму не свае пакеты моў (custom_localizations) —
 games/frostpunk/RESEARCH.md.
 """
 from .common import NAME, SECTION  # noqa: F401

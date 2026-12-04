@@ -28,7 +28,14 @@
    "name_key": "UI/Menu/Settings/LanguageNames/Portuguese",
    "fonts_like": "Russian"
   },
-  "_fonts": "шрыфты з кірыліцай: у іх дадаюцца гліфы І і Ў (псеўданімы I і Ŭ); notosanscjksc — josefin у рускай і ў нас (меню)",
+  "_letters": "літар І і Ў ў у шрыфтах гульні няма, а дадаць гліф у шрыфт нельга (гульня вісне на загрузцы); таму ў табліцы нашай мовы яны замяняюцца на тыя, што ў шрыфтах ёсць: лацінскія I i (выглядаюць так жа) і Ŭ ŭ (U+016C, U+016D), на месца якіх у шрыфтах малюецца Ў ў",
+  "letters": {
+   "І": "I",
+   "і": "i",
+   "Ў": "Ŭ",
+   "ў": "ŭ"
+  },
+  "_glyphs": "у шрыфтах fonts на месца літары-ключа малюецца аснова з дужкай ад другой літары (Ŭ ← У + дужка ад Й); малюнак займае ў атласе месца літар spare, якіх няма ні ў адной мове гульні",
   "fonts": [
    "fonts/_system.ttf.binfont",
    "fonts/baron.otf.binfont",
@@ -40,8 +47,13 @@
    "fonts/robotoslab-bold.ttf.binfont",
    "fonts/notosanscjksc-medium.otf.binfont"
   ],
-  "_skip": "службовыя радкі, якіх гулец не бачыць: у арыгінале і ў рускай яны аднолькавыя",
-  "skip": "^\\[(?:NOT USED|TO BE REMOVED|DO NOT TRANSLATE)",
+  "glyphs": {
+   "ŭ": "уй",
+   "Ŭ": "УЙ"
+  },
+  "spare": "þÞðÐŴŵŶŷĦħŊŋŦŧĸĿŀŉĲĳĈĉĜĝĤĥĴĵŜŝ",
+  "_skip": "службовыя радкі, якіх гулец не бачыць (пазнака ў любым месцы радка, любымі літарамі): у арыгінале і ў рускай яны аднолькавыя",
+  "skip": "(?i)\\[(?:NOT USED|TO BE REMOVED|DO NOT TRANSLATE)\\]|^\\[(?:NOT USED|TO BE REMOVED|DO NOT TRANSLATE)",
   "skip_keys": "^(?:TEST_|DEMO/)"
  }
 }

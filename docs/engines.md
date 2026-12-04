@@ -14,7 +14,7 @@
 | `telltale` | The Wolf Among Us | `.landb` у `.ttarch2` → наборы-перавызначэнні BelLoc побач з архівамі гульні; бітмапавыя шрыфты, Lua, надпісы на тэкстурах |
 | `csv-folder` | Esoteric Ebb | гульня сама чытае папку мовы з CSV па ID — пішам сваю папку |
 | `battletech-csv` | BATTLETECH | плоская табліца `strings_<культура>.csv` (2 слупкі, `U+001F`, `\n`): наш тэкст — у калонку рускай мовы; крыніца па радку EN → DE; субтытры — `subtitles.csv` (`file, idx, bel, note`) у рэпазіторыі, `<відэа>-Russian.srt` з `.orig`/`.bel` пры apply; TMP 1.x шрыфты і `RussianFontLocTable` — `battletech_csv/fonts.py` |
-| `liquid` | Frostpunk | архівы `.idx`/`.dat` (11 bit, Liquid Engine): асобная мова на месцы схаванай (табліца ў `localizations`, спіс моў і правілы шрыфтоў у `project.configbin`, гліфы `І Ў` у `.binfont`); новыя сціснутыя файлы дапісваюцца ў канец `.dat` (без `.orig`, restore абразае), у `.idx` мяняюцца іх запісы; ключ у CSV — хэш (у ключах гульні ёсць тэкст) |
+| `liquid` | Frostpunk | архівы `.idx`/`.dat` (11 bit, Liquid Engine): асобная мова на месцы схаванай (табліца ў `localizations`, спіс моў і правілы шрыфтоў у `project.configbin`); новыя сціснутыя файлы дапісваюцца ў канец `.dat` (без `.orig`, restore абразае), у `.idx` мяняюцца іх запісы; шрыфты `.binfont` — на сваім месцы і таго ж памеру (`.dat.parts`); ключ у CSV — хэш (у ключах гульні ёсць тэкст) |
 | `paradox` | (Crusader Kings III — праверана, перакладу няма) | `localization/replace/…` — толькі нашы `.yml` |
 
 Файлы гульні, якія мы перапісваем, захоўваюцца побач як `<файл>.orig`, а `<файл>.bel` —
@@ -64,6 +64,7 @@ SHA-256 таго, што мы запісалі (`core/belloc/install/target.py`)
 | статычны TMP-атлас у бандле (TTF няма) | `unity_localization/tmp_fonts.py`: І/і — спасылкі на гліфы I/i; Ў/ў — SDF у/У + брэвіс з й/Й; атлас расце ўверх |
 | статычны TMP **1.x** атлас у `.assets`/`.resS` (BATTLETECH) | `battletech_csv/fonts.py`: свой кодэк TMP 1.x, І/і/Ў/ў у слаты `щ ъ Щ Ъ`, слайсы 512×512 у `.resS`, пары `FontLocTable` з `fontmap.json` |
 | шрыфты ў `.ufont` Unreal | `unreal_locres/fonts.py`: гліфы з іншага шрыфта гульні з кірыліцай |
+| MSDF-атлас Liquid Engine (`.binfont`, Frostpunk) | `liquid/binfont.py`: гліф дадаць нельга (гульня вісне) — І/і → лацінскія I/i у тэксце, Ў/ў → Ŭ/ŭ, а на месца Ŭ/ŭ малюецца у/У + брэвіс з й/Й; шрыфт пішацца на сваё месца ў архіве таго ж сціснутага памеру |
 | бітмапавыя шрыфты (Telltale `.font`) | `telltale/font.py`: літары малююцца з вольнага TTF (OFL) у атлас; TTF ляжаць у `games/<гульня>/fonts/` з `OFL.txt` і едуць ва ўсталёўшчык як `assets` |
 
 Вольныя шрыфты — з Google Fonts (OFL); з чаго выбіралі і чаму — у README папкі шрыфтоў
