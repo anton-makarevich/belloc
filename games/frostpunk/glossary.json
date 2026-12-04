@@ -301,7 +301,7 @@
   "IEC": {
    "bel": "Кампанія",
    "gender": "ж",
-   "note": "Imperial Exploration Company; абрэвіятуры не ўводзім"
+   "note": "Imperial Exploration Company; абрэвіятуры не ўводзім. Company з вялікай у en — «Кампанія», the company з малой — «кампанія»"
   },
   "Tier": {
    "bel": "узровень",
@@ -387,6 +387,71 @@
    "bel": "вораг грамадства",
    "gender": "м",
    "note": "не «вораг народа»"
+  },
+  "Hulk": {
+   "bel": "кадаўб",
+   "gender": "м",
+   "note": "корпус карабля: «Іржавы кадаўб», «Кадаўбы ў лёдзе»"
+  },
+  "Crawler": {
+   "bel": "гусенічны цягач",
+   "gender": "м",
+   "note": "snow crawler; не snowcat"
+  },
+  "Supply Train": {
+   "bel": "санны абоз",
+   "gender": "м"
+  },
+  "Ice boat": {
+   "bel": "буер",
+   "gender": "м"
+  },
+  "Cairn": {
+   "bel": "каменная піраміда",
+   "gender": "ж"
+  },
+  "Great Winter": {
+   "bel": "Вялікая зіма",
+   "gender": "ж",
+   "note": "з вялікай, калі ў en з вялікай"
+  },
+  "Generator Day": {
+   "bel": "Дзень Генератара",
+   "gender": "м",
+   "note": "Builders"
+  },
+  "Head overseer": {
+   "bel": "старшы наглядчык",
+   "gender": "м",
+   "note": "Builders"
+  },
+  "Fugitives": {
+   "bel": "збеглыя",
+   "gender": "мн",
+   "note": "не «уцекачы»: Refugees = уцекачы"
+  },
+  "Habeas corpus": {
+   "bel": "хабеас корпус",
+   "gender": "м"
+  },
+  "Relations": {
+   "bel": "Адносіны",
+   "gender": "мн",
+   "note": "статыстыка паселішча; Allegiance = вернасць"
+  },
+  "Helping Hands": {
+   "bel": "Рабочыя рукі",
+   "gender": "мн",
+   "note": "паляпшэнне паселішча, I–V"
+  },
+  "Storm Shelter": {
+   "bel": "Сховішча ад буры",
+   "gender": "н"
+  },
+  "Research Outpost": {
+   "bel": "Даследчы пост",
+   "gender": "м",
+   "note": "не «аванпост»"
   }
  },
  "_temperature": "Узроўні цяпла ў будынках і на вуліцы",
@@ -577,6 +642,20 @@
   },
   "Dickens": {
    "bel": "Дзікенс",
+   "gender": "м",
+   "note": "be-wiki"
+  },
+  "Effie MacLachlan": {
+   "bel": "Эфі Маклахлан",
+   "gender": "ж",
+   "note": "= Euphemia MacLachlan; інжынерка"
+  },
+  "Ebenezer Craven": {
+   "bel": "Эбенезер Крэйвен",
+   "gender": "м"
+  },
+  "Jeremy Bentham": {
+   "bel": "Джэрэмі Бентам",
    "gender": "м",
    "note": "be-wiki"
   }
@@ -1616,6 +1695,34 @@
    "bel": "Crève-neige",
    "gender": "м",
    "note": "лацінкай, лакаматыў"
+  },
+  "Windblown Forest": {
+   "bel": "Ветралом",
+   "gender": "м"
+  },
+  "Parkhurst": {
+   "bel": "Паркхерст",
+   "gender": "м",
+   "note": "турма; be-артыкула няма"
+  },
+  "St Giles": {
+   "bel": "Сэнт-Джайлс",
+   "gender": "м"
+  },
+  "Hephaestus": {
+   "bel": "Гефест",
+   "gender": "м",
+   "note": "амерыканскі дрэдноўт, без USS; у тэксце — у «ёлачках»"
+  },
+  "Prometheus": {
+   "bel": "Праметэй",
+   "gender": "м",
+   "note": "амерыканскі дрэдноўт, без USS; у тэксце — у «ёлачках»"
+  },
+  "Royal Meteorological Society": {
+   "bel": "Каралеўскае метэаралагічнае таварыства",
+   "gender": "н",
+   "note": "Вікіданыя"
   }
  },
  "scenarios": {

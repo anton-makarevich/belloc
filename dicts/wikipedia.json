@@ -85,6 +85,15 @@
    "note": "",
    "checked": "2026-12-04"
   },
+  "en:Balkan Wars": {
+   "be": "Балканскія войны",
+   "ru": "Балканские войны",
+   "desc": "1912–1913 conflicts in Balkan states",
+   "qid": "Q165725",
+   "type": "series of wars",
+   "note": "",
+   "checked": "2026-12-04"
+  },
   "en:Basra": {
    "be": "Басра",
    "ru": "Басра",
@@ -137,6 +146,15 @@
    "desc": "City and county in England",
    "qid": "Q23154",
    "type": "big city, city, city of United Kingdom",
+   "note": "",
+   "checked": "2026-12-04"
+  },
+  "en:Cairn": {
+   "be": null,
+   "ru": "Тур (груда камней)",
+   "desc": "Human-made pile of stones or burial monument",
+   "qid": "Q7321974",
+   "type": "point of orientation",
    "note": "",
    "checked": "2026-12-04"
   },
@@ -205,6 +223,16 @@
    "be_label": "Чачапояс",
    "note": "горад і правінцыя — Чачапояс (Indiana Jones)",
    "checked": "2026-11-11"
+  },
+  "en:Charles Darwin": {
+   "be": "Чарлз Дарвін",
+   "ru": "Дарвин, Чарлз",
+   "desc": "English naturalist and biologist (1809–1882)",
+   "qid": "Q1035",
+   "type": "human",
+   "sex": "м",
+   "note": "",
+   "checked": "2026-12-04"
   },
   "en:Charles Dickens": {
    "be": "Чарлз Дзікенс",
@@ -278,6 +306,15 @@
    "note": "",
    "checked": "2026-12-04"
   },
+  "en:Crown Jewels of the United Kingdom": {
+   "be": null,
+   "ru": "Королевские регалии Великобритании",
+   "desc": "British royal regalia",
+   "qid": "Q918264",
+   "type": "crown jewels, regalia",
+   "note": "",
+   "checked": "2026-12-04"
+  },
   "en:Cuneiform": {
    "be": "Клінапіс",
    "ru": "Клинопись",
@@ -341,12 +378,30 @@
    "note": "у Indiana Jones — заняпалыя анёлы",
    "checked": "2026-11-11"
   },
+  "en:Fathom": {
+   "be": null,
+   "ru": "Морская сажень",
+   "desc": "Unit of length",
+   "qid": "Q6502423",
+   "type": "English unit of measurement, human-based unit of measurement, UCUM derived unit",
+   "note": "",
+   "checked": "2026-12-04"
+  },
   "en:Fimbulwinter": {
    "be": null,
    "ru": "Фимбульветр",
    "desc": "Norse mythological event preceding Ragnarök",
    "qid": "Q741922",
    "type": "mythological event",
+   "note": "",
+   "checked": "2026-12-04"
+  },
+  "en:Flag of the United States": {
+   "be": "Сцяг ЗША",
+   "ru": "Флаг США",
+   "desc": "",
+   "qid": "Q42537",
+   "type": "national flag",
    "note": "",
    "checked": "2026-12-04"
   },
@@ -443,6 +498,26 @@
    "note": "",
    "checked": "2026-11-11"
   },
+  "en:Hel (location)": {
+   "be": "Хэльхэйм",
+   "ru": "Хельхейм",
+   "desc": "Location in Norse mythology and paganism",
+   "qid": "Q644341",
+   "type": "Norse mythical location, underworld",
+   "be_label": "Хельхейм",
+   "note": "",
+   "checked": "2026-12-04"
+  },
+  "en:Hephaestus": {
+   "be": "Гефест",
+   "ru": "Гефест",
+   "desc": "Greek god of blacksmiths",
+   "qid": "Q44384",
+   "type": "Greek deity",
+   "sex": "м",
+   "note": "",
+   "checked": "2026-12-04"
+  },
   "en:Himalayas": {
    "be": "Гімалаі",
    "ru": "Гималаи",
@@ -452,6 +527,15 @@
    "note": "",
    "checked": "2026-11-11"
   },
+  "en:HM Treasury": {
+   "be": null,
+   "ru": "Казначейство Его Величества",
+   "desc": "Ministerial department of the UK Government",
+   "qid": "Q578269",
+   "type": "department of the United Kingdom Government, finance ministry, government agency",
+   "note": "",
+   "checked": "2026-12-04"
+  },
   "en:Holy See": {
    "be": "Святы Прастол",
    "ru": "Святой Престол",
@@ -460,6 +544,14 @@
    "type": "Apostolic see, polity, subject of international law",
    "note": "у нас — Святы Пасад: так у беларускіх каталікоў (catholicnews.by/svyaty-prastol-tsi-svyaty-pasad)",
    "checked": "2026-11-11"
+  },
+  "en:Igloo": {
+   "be": "Іглу",
+   "ru": "Иглу",
+   "desc": "Type of shelter built of snow",
+   "qid": "Q101805",
+   "note": "",
+   "checked": "2026-12-04"
   },
   "en:Inca Empire": {
    "be": "Імперыя Інкаў",
@@ -516,6 +608,16 @@
    "tarask": "італьянская ліра",
    "note": "",
    "checked": "2026-11-11"
+  },
+  "en:Journey to the Centre of the Earth": {
+   "be": null,
+   "ru": "Путешествие к центру Земли",
+   "desc": "1864 science fiction novel by Jules Verne",
+   "qid": "Q219457",
+   "type": "literary work",
+   "tarask": "Падарожжа да цэнтру Зямлі",
+   "note": "",
+   "checked": "2026-12-04"
   },
   "en:Khafre": {
    "be": "Хефрэн",
@@ -619,6 +721,15 @@
    "note": "у Indiana Jones — «старэйшы аркан», таро — з малой",
    "checked": "2026-11-11"
   },
+  "en:Master of the Jewel Office": {
+   "be": null,
+   "ru": null,
+   "desc": "Position in the Royal Households of England",
+   "qid": "Q6785306",
+   "type": "position",
+   "note": "",
+   "checked": "2026-12-04"
+  },
   "en:Menkaure": {
    "be": "Мікерын",
    "ru": "Микерин",
@@ -710,6 +821,14 @@
    "note": "",
    "checked": "2026-12-04"
   },
+  "en:Nunatak": {
+   "be": "Нунатак",
+   "ru": "Нунатак",
+   "desc": "Landform within an ice field or glacier",
+   "qid": "Q194408",
+   "note": "",
+   "checked": "2026-12-04"
+  },
   "en:Ocean liner": {
    "be": null,
    "ru": "Океанский лайнер",
@@ -728,6 +847,15 @@
    "type": "family name",
    "note": "",
    "checked": "2026-11-20"
+  },
+  "en:On the Origin of Species": {
+   "be": "Паходжанне відаў",
+   "ru": "Происхождение видов",
+   "desc": "1859 book on evolution by Charles Darwin",
+   "qid": "Q20124",
+   "type": "written work",
+   "note": "",
+   "checked": "2026-12-04"
   },
   "en:Panopticon": {
    "be": "Паноптыкон",
@@ -820,6 +948,25 @@
    "note": "",
    "checked": "2026-11-11"
   },
+  "en:Royal Astronomical Society": {
+   "be": "Брытанскае каралеўскае астранамічнае таварыства",
+   "ru": "Королевское астрономическое общество",
+   "desc": "British learned society and charity",
+   "qid": "Q753299",
+   "type": "learned society, organization",
+   "note": "",
+   "checked": "2026-12-04"
+  },
+  "en:Royal College of Surgeons of England": {
+   "be": null,
+   "ru": "Королевская коллегия хирургов Англии",
+   "desc": "Professional body in England, United Kingdom",
+   "qid": "Q1584160",
+   "type": "charitable organization, faculty, medical organization",
+   "be_label": "Каралеўская калегія хірургаў Англіі",
+   "note": "",
+   "checked": "2026-12-04"
+  },
   "en:Royal Italian Army": {
    "be": null,
    "ru": "Королевская итальянская армия",
@@ -829,6 +976,16 @@
    "be_label": "Каралеўская італьянская армія",
    "note": "",
    "checked": "2026-11-11"
+  },
+  "en:Royal Meteorological Society": {
+   "be": null,
+   "ru": null,
+   "desc": "Learned society and open-access publisher",
+   "qid": "Q1032719",
+   "type": "learned society, open-access publisher",
+   "be_label": "Каралеўскае метэаралагічнае таварыства",
+   "note": "",
+   "checked": "2026-12-04"
   },
   "en:Royal Society": {
    "be": "Лонданскае каралеўскае таварыства",
@@ -913,6 +1070,24 @@
    "desc": "Enclosed-cab, truck-sized, fully tracked vehicle designed for over-snow travel",
    "qid": "Q17242",
    "type": "vehicle functional class",
+   "note": "",
+   "checked": "2026-12-04"
+  },
+  "en:St Edward's Crown": {
+   "be": "Карона Святога Эдуарда",
+   "ru": "Корона святого Эдуарда",
+   "desc": "Part of the Crown Jewels of the United Kingdom",
+   "qid": "Q1294341",
+   "type": "crown",
+   "note": "",
+   "checked": "2026-12-04"
+  },
+  "en:St Giles, London": {
+   "be": null,
+   "ru": null,
+   "desc": "Area in London, England",
+   "qid": "Q16247922",
+   "type": "area of London",
    "note": "",
    "checked": "2026-12-04"
   },
@@ -1027,6 +1202,15 @@
    "note": "",
    "checked": "2026-11-11"
   },
+  "en:Union Jack": {
+   "be": "Сцяг Вялікабрытаніі",
+   "ru": "Флаг Великобритании",
+   "desc": "Flag of the United Kingdom",
+   "qid": "Q83278",
+   "type": "national flag",
+   "note": "",
+   "checked": "2026-12-04"
+  },
   "en:University of Cambridge": {
    "be": "Кембрыджскі ўніверсітэт",
    "ru": "Кембриджский университет",
@@ -1137,6 +1321,7 @@
   "en:hitler": "en:Adolf Hitler",
   "en:inca": "en:Inca Empire",
   "en:indiana jones": "en:Indiana Jones (character)",
+  "en:journey to the center of the earth": "en:Journey to the Centre of the Earth",
   "en:khentkawes": "en:Khentkaus I",
   "en:lira": "en:Italian lira",
   "en:lire": "en:Italian lira",
