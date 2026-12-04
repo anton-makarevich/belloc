@@ -756,6 +756,13 @@
    "ru": "Эшафот",
    "pl": "Platforma egzekucyjna"
   },
+  "Execution Place": {
+   "bel": "Месца пакарання",
+   "gender": "н",
+   "ru": "Место казни",
+   "pl": "Szafot",
+   "note": "будынак «Апошняй восені» (Builders), асобны ад Execution Platform"
+  },
   "Agitator": {
    "bel": "Агітатар",
    "gender": "м",

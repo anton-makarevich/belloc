@@ -113,6 +113,24 @@
    "note": "",
    "checked": "2026-11-11"
   },
+  "en:Bristol": {
+   "be": "Брысталь",
+   "ru": "Бристоль",
+   "desc": "City and county in England",
+   "qid": "Q23154",
+   "type": "big city, city, city of United Kingdom",
+   "note": "",
+   "checked": "2026-12-04"
+  },
+  "en:Cardiff": {
+   "be": "Кардыф",
+   "ru": "Кардифф",
+   "desc": "Capital and largest city of Wales",
+   "qid": "Q10690",
+   "type": "big city, city, largest city",
+   "note": "",
+   "checked": "2026-12-04"
+  },
   "en:Carl von Clausewitz": {
    "be": "Карл фон Клаўзевіц",
    "ru": "Клаузевиц, Карл фон",
@@ -223,6 +241,15 @@
    "note": "",
    "checked": "2026-11-20"
   },
+  "en:Difference engine": {
+   "be": null,
+   "ru": "Разностная машина Чарльза Бэббиджа",
+   "desc": "Automatic mechanical calculator",
+   "qid": "Q628007",
+   "type": "mechanical calculator",
+   "note": "",
+   "checked": "2026-12-04"
+  },
   "en:Egypt": {
    "be": "Егіпет",
    "ru": "Египет",
@@ -297,6 +324,15 @@
    "type": "city, tourist destination",
    "note": "",
    "checked": "2026-11-11"
+  },
+  "en:Glasgow": {
+   "be": "Глазга",
+   "ru": "Глазго",
+   "desc": "Largest city in Scotland",
+   "qid": "Q4093",
+   "type": "big city, city, largest city",
+   "note": "",
+   "checked": "2026-12-04"
   },
   "en:Great Pyramid of Giza": {
    "be": "Піраміда Хеопса",
@@ -438,6 +474,24 @@
    "note": "у Indiana Jones — возера Хамар",
    "checked": "2026-11-11"
   },
+  "en:Leeds": {
+   "be": "Лідс",
+   "ru": "Лидс",
+   "desc": "City in West Yorkshire, England",
+   "qid": "Q39121",
+   "type": "big city, city, college town",
+   "note": "",
+   "checked": "2026-12-04"
+  },
+  "en:Leicester": {
+   "be": "Лестэр",
+   "ru": "Лестер",
+   "desc": "City and unitary authority in England",
+   "qid": "Q83065",
+   "type": "big city, city, county town",
+   "note": "",
+   "checked": "2026-12-04"
+  },
   "en:Machu Picchu": {
    "be": "Мачу-Пікчу",
    "ru": "Мачу-Пикчу",
@@ -510,6 +564,24 @@
    "note": "",
    "checked": "2026-11-11"
   },
+  "en:Norwich": {
+   "be": "Норыдж",
+   "ru": "Норидж",
+   "desc": "City and non-metropolitan district in Norfolk, England",
+   "qid": "Q130191",
+   "type": "big city, city, county town",
+   "note": "",
+   "checked": "2026-12-04"
+  },
+  "en:Nottingham": {
+   "be": "Нотынгем",
+   "ru": "Ноттингем",
+   "desc": "City and council area in Nottinghamshire, England",
+   "qid": "Q41262",
+   "type": "big city, city, county town",
+   "note": "",
+   "checked": "2026-12-04"
+  },
   "en:Okada": {
    "be": null,
    "ru": null,
@@ -545,6 +617,15 @@
    "type": "country, sovereign state",
    "note": "",
    "checked": "2026-11-11"
+  },
+  "en:Plymouth": {
+   "be": "Плімут",
+   "ru": "Плимут (Англия)",
+   "desc": "City and unitary authority in Devon, England",
+   "qid": "Q43382",
+   "type": "big city, city, civil parish",
+   "note": "",
+   "checked": "2026-12-04"
   },
   "en:Pope Pius XI": {
    "be": "Пій XI",
@@ -603,6 +684,25 @@
    "be_label": "Пётр",
    "note": "",
    "checked": "2026-11-11"
+  },
+  "en:Salisbury": {
+   "be": "Солсберы",
+   "ru": "Солсбери",
+   "desc": "Cathedral city in Wiltshire, England",
+   "qid": "Q160642",
+   "type": "city, civil parish, civil parish with city status",
+   "note": "",
+   "checked": "2026-12-04"
+  },
+  "en:Samuel Taylor Coleridge": {
+   "be": "Сэмюэл Тэйлар Колрыдж",
+   "ru": "Кольридж, Сэмюэл Тейлор",
+   "desc": "English poet, literary critic and philosopher (1772–1834)",
+   "qid": "Q82409",
+   "type": "human",
+   "sex": "м",
+   "note": "",
+   "checked": "2026-12-04"
   },
   "en:Schutzstaffel": {
    "be": "СС",
@@ -685,6 +785,15 @@
    "type": "ancient language, dead language",
    "note": "",
    "checked": "2026-11-11"
+  },
+  "en:Surrey": {
+   "be": "Сурэй",
+   "ru": "Суррей",
+   "desc": "County of England",
+   "qid": "Q23276",
+   "type": "administrative county, ceremonial county of England, county council area",
+   "note": "",
+   "checked": "2026-12-04"
   },
   "en:Swiss Guard": {
    "be": "Папская швейцарская гвардыя",
